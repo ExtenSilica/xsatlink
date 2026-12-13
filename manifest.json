@@ -1,0 +1,65 @@
+{
+  "name": "xsatlink",
+  "version": "0.1.0",
+  "description": "Soft-decision frame-sync instructions for satellite telemetry (CCSDS ASM, QPSK phase hypotheses), with a portable VHDL core and NEORV32 integration",
+  "author": "ExtenSilica",
+  "isa": "RV32I",
+  "entry": "sh sim/run.sh",
+  "testEntry": "sh tests/run.sh",
+  "execution": {
+    "entry": "sh sim/run.sh",
+    "env": {},
+    "testEntry": "sh tests/run.sh"
+  },
+  "dependencies": {
+    "tools": []
+  },
+  "resolution": {
+    "mode": "host-dependent"
+  },
+  "toolchain": {
+    "external": true,
+    "root": "toolchain",
+    "triple": "riscv64-unknown-elf",
+    "version": "13.2.0"
+  },
+  "targets": {
+    "neorv32": {
+      "rtl": "rtl/neorv32/neorv32_cpu_alu_cfu.vhd",
+      "isa": "rv32i",
+      "status": "working",
+      "notes": "Drop-in NEORV32 CFU for v1.13.8.2+ (rtl/neorv32/legacy/ for older versions); verified in GHDL on v1.13.8.2, see examples/neorv32"
+    },
+    "portable": {
+      "rtl": "rtl/xsatlink_core.vhd",
+      "isa": "rv32i",
+      "status": "working",
+      "notes": "SoC-independent core: start/funct3/rs1/rs2 -> result/valid, 3-cycle latency"
+    }
+  },
+  "keywords": [
+    "risc-v",
+    "extension",
+    "satellite",
+    "telemetry",
+    "ccsds",
+    "frame-sync",
+    "soft-decision",
+    "qpsk",
+    "neorv32",
+    "vhdl",
+    "fpga",
+    "xsatlink"
+  ],
+  "license": "Apache-2.0",
+  "repository": "https://github.com/ExtenSilica/xsatlink",
+  "homepage": null,
+  "standardStatus": "custom",
+  "authority": "ExtenSilica",
+  "payloadHash": "",
+  "checksums": {
+    "payload": "sha256:a3393a59be9b145518cdb8d019ed65b8d66ed0c8bf1cc20f51f93e6abb933209",
+    "archive": ""
+  },
+  "payloadSize": 0
+}

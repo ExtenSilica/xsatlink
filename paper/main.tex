@@ -1,0 +1,559 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\definecolor{xgreen}{HTML}{0B6E4F}
+\definecolor{xgray}{HTML}{52514E}
+\definecolor{xfill}{HTML}{E8F3EE}
+\lstset{showstringspaces=false,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,frame=none,xleftmargin=0.5em,aboveskip=3pt,belowskip=3pt}
+\newcommand{\insn}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Xsatlink: Soft-Decision Frame Synchronization Instructions for Small RISC-V Telemetry Receivers}
+
+\author{\IEEEauthorblockN{Felipe Thomaz Pedroni}
+\IEEEauthorblockA{Founder, ExtenSilica\\
+S\~ao Paulo, Brazil\\
+felipe.pedroni@extensilica.com}}
+
+\maketitle
+
+\begin{abstract}
+A telemetry receiver must find the attached sync marker (ASM) of every frame. For a QPSK
+link it must also resolve a fourfold carrier-phase ambiguity. Soft decisions find the marker
+at a lower signal-to-noise ratio than hard decisions, but on a small RISC-V core without a
+vector unit they cost several times more to evaluate. We present Xsatlink, a custom RV32
+extension whose main instruction scores all four phase hypotheses of a 16-symbol QPSK window of
+2-bit soft decisions against a 32-bit marker register in a single instruction. The detection
+rule is not new: weighted correlation goes back to Massey. The contribution is the
+architectural interface and its evaluation. In a Monte Carlo study at an equal false-alarm
+rate of $10^{-4}$ per position, the 2-bit soft input needs about 0.8~dB less $E_s/N_0$ than
+hard decisions for a detection probability of 0.8--0.9. On the full NEORV32 processor,
+searching 256 positions costs 129 cycles per position with Xsatlink. That is the same as a
+hard-decision \insn{xor}+\insn{cpop} loop (127) and 2.1$\times$ faster than the fastest soft
+software we wrote, which needs Zbb. In a complete NEORV32 SoC on a Lattice ECP5, the unit adds
+346 LUT4 and 231 flip-flops and was never on the critical path in three place-and-route seeds.
+All RTL, models, tests, firmware and scripts are released as an open package.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, custom instructions, frame synchronization, CCSDS, soft decisions, QPSK, satellite telemetry, NEORV32, FPGA
+\end{IEEEkeywords}
+
+% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Space telemetry is sent as a stream of fixed-length frames. CCSDS links mark the start of each
+frame with a 32-bit attached sync marker (ASM), \texttt{0x1ACFFC1D}~\cite{ccsds131}. Before it
+can decode anything, a receiver has to find that marker in the demodulated symbol stream. On a
+QPSK link with a phase-ambiguous carrier recovery it must also find which of four phase
+rotations the demodulator locked to. The marker is short and the link budget is tight, so the
+search runs close to the noise floor. It is also hardest exactly when it matters: at
+acquisition and after a loss of lock, when every symbol position is a candidate.
+
+Two facts about this search are well known. Using soft decisions, which carry the reliability of
+each sample, detects the marker at a lower signal-to-noise ratio than using hard decisions.
+Massey derived the optimum rule in 1972~\cite{massey}. Dedicated hardware synchronizers do the
+search at very high rates~\cite{cavazos,nikolaidis}. Between those two facts sits a growing
+class of small receivers: CubeSat payloads, low-cost ground stations and software-defined
+radios built around microcontroller-class RISC-V cores or soft cores in FPGAs. There the search
+runs in software. On such a core, the cheapest method is a hard-decision Hamming distance with
+\insn{xor} and \insn{cpop} (Zbb~\cite{riscv_bitmanip}). A soft-decision score costs several
+times more, so designers give up the soft input.
+
+This paper proposes an architectural fix and measures it. Its contributions are:
+\begin{itemize}
+\item \textbf{Xsatlink}, a four-instruction custom RV32 extension. Its main instruction,
+\insn{xsat.qscore}, scores all four QPSK phase hypotheses of a 16-symbol window of 2-bit soft
+decisions against a marker register (Section~\ref{sec:ext}).
+\item A detection-quality study, at an equal false-alarm rate, of the 2-bit soft input against
+hard decisions, unquantized correlation and Massey's optimum (Section~\ref{sec:quality}).
+\item A portable VHDL implementation with a NEORV32~\cite{neorv32} integration and a four-level
+verification flow (Sections~\ref{sec:impl} and~\ref{sec:verif}).
+\item A measured comparison on the full processor against four software implementations,
+together with area and timing on an FPGA (Section~\ref{sec:eval}).
+\end{itemize}
+
+We are explicit about novelty. Weighted correlation for frame synchronization, resolving the
+QPSK ambiguity by correlating against rotated markers, and hardware frame synchronizers are all
+established (Section~\ref{sec:related}). In the literature we reviewed, we did not find frame
+synchronization exposed as a scalar instruction of a general-purpose ISA. That interface, and
+the evidence that it gives soft-decision quality at hard-decision cost on a small core, are
+what this paper adds. Everything uses open-source tools, and all artifacts are released
+(Section~\ref{sec:artifacts}).
+
+% ------------------------------------------------------------------------------------------------
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Sync-word frame synchronization}
+Let $c_k \in \{\pm 1\}$ be the marker bits mapped to antipodal values, and $y_k$ the received
+samples at a candidate position. The classical detector is the correlation $\sum_k c_k y_k$.
+Its hard-decision form counts agreements between the marker and the sign decisions, which is a
+Hamming distance. Massey showed that for random data around the marker in white Gaussian noise,
+the optimum statistic adds a correction term $-\sum_k \ln\cosh(\cdot)$ that needs the SNR, and
+that plain correlation is suboptimal~\cite{massey}. Nielsen~\cite{nielsen} studied optimum and
+suboptimum synchronizers for binary data in Gaussian noise, and Chiani and Martini~\cite{chiani}
+gave tight bounds for the optimum metric with periodically embedded sync words. With QPSK and a
+Costas-type carrier loop, the demodulated constellation can be rotated by any multiple of
+$90^\circ$. The standard remedy is to correlate the stream against the marker rotated by each
+hypothesis and keep the largest peak. A reference CCSDS telemetry receiver model does exactly
+that, with a simplified Massey metric~\cite{mathworks_ccsds}.
+
+\subsection{Hardware synchronizers}
+Recent FPGA work implements this search in dedicated logic. Cavazos and Chen~\cite{cavazos}
+present a pipelined CCSDS frame synchronizer that produces a decision every clock cycle. It
+uses only the sign bit and handles the QPSK ambiguity with four parallel synchronizers, one per
+rotated ASM. Nikolaidis~\cite{nikolaidis} uses XNOR gates and adder trees to correlate very
+long sync words at multigigabit rates. These designs are fast, but they are fixed-function
+blocks outside the processor.
+
+\subsection{Instruction-set support}
+General-purpose ISAs offer generic pieces of the search. RISC-V Zbb provides \insn{cpop}, which
+makes the hard-decision Hamming distance cheap~\cite{riscv_bitmanip}. Instruction-set extensions
+for satellite navigation receivers exist. GNSS-ISE~\cite{gnssise}, for example, accelerates the
+tracking loops of a GNSS baseband (carrier removal, code generation, accumulation,
+discriminators). It does not address frame synchronization. We did not find an ISA extension
+that scores a sync marker, let alone one that takes soft decisions and phase hypotheses.
+
+\subsection{Custom extensions on the NEORV32}
+The NEORV32~\cite{neorv32} is an open RISC-V processor written in VHDL. It routes the CUSTOM-0
+and CUSTOM-1 opcodes to a Custom Functions Unit (CFU), a user-replaceable module that receives
+the instruction word and the source operands and returns a result with a \textit{valid}
+handshake. If the CFU never signals valid, the CPU raises an illegal-instruction exception after
+a timeout.
+
+% ------------------------------------------------------------------------------------------------
+\section{The Xsatlink Extension}
+\label{sec:ext}
+
+\subsection{Programmer's model}
+Xsatlink adds one 32-bit architectural register, the marker $M$. Its reset value is the CCSDS
+ASM \texttt{0x1ACFFC1D}. The marker is sent MSB first, so stream bit $k$ is $M_{31-k}$ and
+$c_k = 1 - 2M_{31-k}$. There are no new CSRs. Code that changes the marker owns it.
+
+\subsection{Operand format}
+A register pair $\{rs2, rs1\}$ holds 32 soft decisions in reception order, 2~bits each
+(Fig.~\ref{fig:format}). Soft bit $k$ has a hard decision $d_k$ (1 for a negative sample) and a
+reliability bit $r_k$ (1 when $|y_k|$ reaches a threshold). Its level is
+\begin{equation}
+L_k = (1 - 2d_k)\,(1 + 2r_k) \in \{-3, -1, +1, +3\}.
+\end{equation}
+This is a 2-bit soft decision with reconstruction levels 1 and 3. For QPSK, soft bits $2j$ and
+$2j{+}1$ are the I and Q components of symbol $j$, so one register pair holds 16 symbols at
+4~bits per symbol. A stream packed this way advances one symbol per 4-bit shift. The same
+layout serves 32 BPSK soft bits.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=0.205cm, y=0.5cm]
+  % rs1 and rs2 as two rows of 16 two-bit fields (show a few)
+  \foreach \row/\reg/\k in {1/rs1/0, 0/rs2/16} {
+    \node[anchor=east] at (-0.3, \row*1.25+0.25) {\texttt{\reg}};
+    \foreach \i in {0,...,15} {
+      \pgfmathtruncatemacro{\kk}{\k+15-\i}
+      \draw[fill=xfill] (\i*2, \row*1.25) rectangle ++(2, 0.5);
+    }
+    \node at (1, \row*1.25+0.25) {\tiny $\pgfmathparse{int(\k+15)}\pgfmathresult$};
+    \node at (29, \row*1.25+0.25) {\tiny $\pgfmathparse{int(\k+1)}\pgfmathresult$};
+    \node at (31, \row*1.25+0.25) {\tiny $\k$};
+  }
+  \node[anchor=west] at (32.3, 1.5) {soft bit $k$};
+  % one field, explained below the registers
+  \node[anchor=east] at (13.8, -0.75) {each field:};
+  \draw[fill=xfill] (14.2, -1.0) rectangle ++(6.2, 0.5) node[midway] {$d$: sign};
+  \draw[fill=xfill] (20.4, -1.0) rectangle ++(6.2, 0.5) node[midway] {$r$: strong};
+  \node[anchor=west] at (27.0, -0.75) {$L=(1{-}2d)(1{+}2r)$};
+  \node[anchor=west, align=left] at (0, -1.75) {QPSK symbol $j$: $(I,Q)=(L_{2j},L_{2j+1})$, 16 symbols per register pair};
+\end{tikzpicture}
+\caption{Operand format: 32 two-bit soft decisions in $\{rs2, rs1\}$, in reception order.}
+\label{fig:format}
+\end{figure}
+
+\subsection{Instructions and encoding}
+All four instructions are R-type in CUSTOM-0 with $\textit{funct7}=0000001$ (Table~\ref{tab:enc}).
+The \textit{funct7} value separates Xsatlink from other packages that use $\textit{funct7}=0$ in
+the same opcode. \textit{funct3} values \texttt{1xx} are reserved and raise illegal instruction.
+Stock assemblers accept the instructions through the \texttt{.insn} directive, for example
+\texttt{.insn r CUSTOM\_0, 0, 1, rd, rs1, rs2} for \insn{xsat.qscore}.
+
+\begin{table}[t]
+\caption{Xsatlink instructions (CUSTOM-0, R-type, \textit{funct7} = 0000001)}
+\label{tab:enc}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llp{4.25cm}@{}}
+\toprule
+Mnemonic & \textit{f3} & Operation \\
+\midrule
+\insn{xsat.qscore rd,rs1,rs2} & 000 & $rd \leftarrow \{S_3,S_2,S_1,S_0\}$, four int8 phase-hypothesis scores \\
+\insn{xsat.bscore rd,rs1,rs2} & 001 & $rd \leftarrow \operatorname{sext}(S_0)$, BPSK weighted correlation \\
+\insn{xsat.setm rd,rs1} & 010 & $rd \leftarrow M$; $M \leftarrow rs1$ \\
+\insn{xsat.getm rd} & 011 & $rd \leftarrow M$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Semantics}
+For QPSK symbol $j$ the received pair is $(I_j, Q_j) = (L_{2j}, L_{2j+1})$ and the marker pair
+is $(c^I_j, c^Q_j) = (c_{2j}, c_{2j+1})$. Hypothesis $h$ undoes a carrier rotation of
+$h\cdot 90^\circ$, i.e.\ multiplies the symbol by $(-j)^h$. That maps $(I, Q)$ to
+$(I,Q)$, $(Q,-I)$, $(-I,-Q)$ and $(-Q,I)$ for $h = 0,\dots,3$. The score of hypothesis $h$ is
+\begin{equation}
+S_h = \sum_{j=0}^{15} c^I_j\, I^{(h)}_j + c^Q_j\, Q^{(h)}_j, \qquad S_h \in [-96, 96].
+\end{equation}
+\insn{xsat.qscore} returns the four scores as int8 values with $S_0$ in the low byte, so no
+score can overflow. \insn{xsat.bscore} returns $S_0$ sign-extended, which is the BPSK weighted
+correlation of the same 32 soft bits.
+
+Two identities follow directly: $S_2 = -S_0$ and $S_3 = -S_1$. Only two correlations are
+independent, and the hardware computes just those two. The software baselines in
+Section~\ref{sec:eval} use the same shortcut, so it gives the instruction no unfair advantage.
+The instruction still returns all four, so that choosing the best hypothesis is a fixed,
+branch-light step.
+
+The score is the weighted correlation that a 2-bit soft decision allows. It is not Massey's
+optimum, which needs the SNR and a per-sample $\ln\cosh$. Section~\ref{sec:quality} measures what
+this costs in detection quality.
+
+% ------------------------------------------------------------------------------------------------
+\section{Detection Quality}
+\label{sec:quality}
+
+\subsection{Setup}
+We simulate QPSK in AWGN with a carrier phase drawn uniformly from $\{0^\circ, 90^\circ,
+180^\circ, 270^\circ\}$ for each trial. The ASM is mapped onto 16 symbols (bit $2j$ to I, bit
+$2j{+}1$ to Q). Four detectors compute the four hypothesis scores at a position, keep the best,
+and compare it with a threshold:
+\begin{itemize}
+\item \emph{hard}: sign decisions, i.e.\ what \insn{xor}+\insn{cpop} computes;
+\item \emph{soft2}: the 2-bit levels of \insn{xsat.qscore}, strong if $|y| \ge 0.5A$;
+\item \emph{float}: plain correlation of the unquantized samples;
+\item \emph{Massey}: Massey's optimum rule with the true SNR~\cite{massey}.
+\end{itemize}
+For each $E_s/N_0$ the threshold is calibrated on $10^6$ marker-free windows of random data for
+a false-alarm probability of $P_{fa} = 10^{-4}$ per tested position. The hard and soft2
+statistics take integer values. For them we randomize the decision at the threshold value, so
+that every detector works at exactly the same $P_{fa}$. A plain integer threshold would
+undershoot the target and penalize them. The detection probability $P_d$ counts a success only
+if the score reaches the threshold at the true position \emph{and} the best hypothesis is the
+true phase. Each point uses 40\,000 trials. We chose the soft threshold from a sweep at 2~dB:
+$P_d$ was 0.902, 0.910, 0.873, 0.807 and 0.718 for thresholds of 0.25 to 1.25 times the
+amplitude, so any value near $0.5A$ works.
+
+\subsection{Results}
+Fig.~\ref{fig:quality} and Table~\ref{tab:quality} show the results. At the detection
+probabilities that matter in practice, 0.8 to 0.9, the 2-bit soft input needs 0.76~dB less
+$E_s/N_0$ than hard decisions. At $P_d = 0.5$ the gain is 0.90~dB. Massey's optimum is a further
+1.2--1.3~dB better. Plain correlation of unquantized samples is \emph{worse} than the 2-bit
+input everywhere, and worse than hard decisions above about 1~dB. This agrees with Massey's
+analysis. Plain correlation is not the right statistic when random data surrounds the marker,
+because large-amplitude data samples inflate it. The two reliability levels clip those
+samples. More bits of soft input would not help without a change of rule.
+
+A sequential acquisition test confirms the trend. It scans a 128-symbol window with the marker
+at a random position and requires the first threshold crossing to be the true position and
+phase. Above about 5~dB every detector saturates near 0.995. The remainder is the false alarms
+allowed by $P_{fa} = 10^{-4}$ on the positions scanned before the marker.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_quality.pdf}
+\caption{Probability of detecting the ASM at the right position and phase, QPSK in AWGN with an
+unknown $90^\circ$ phase ambiguity, $P_{fa} = 10^{-4}$ per position for every detector.}
+\label{fig:quality}
+\end{figure}
+
+\begin{table}[t]
+\caption{$E_s/N_0$ (dB) needed for a given $P_d$, $P_{fa} = 10^{-4}$}
+\label{tab:quality}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$P_d$ & hard & soft2 (\insn{qscore}) & soft2 gain & Massey \\
+\midrule
+0.5 & 0.20 & $-0.70$ & 0.90 & $-1.56$ \\
+0.8 & 2.00 & 1.24 & 0.76 & 0.03 \\
+0.9 & 2.87 & 2.11 & 0.76 & 0.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------
+\section{Implementation}
+\label{sec:impl}
+
+\subsection{Portable core}
+The core (\texttt{xsatlink\_core.vhd}) has a minimal interface: a start pulse, \textit{funct3},
+\textit{rs1} and \textit{rs2} in, a result and a valid strobe out. It depends on no SoC or
+vendor library. Each term of a score is $L = (1-2e)(1+2r)$, where $e = d \oplus m$ marks a
+disagreement with the marker bit $m$. The core writes the term as $L = 2u - 3$ with the 2-bit
+unsigned code $u = (\lnot e,\; e \oplus r)$. Each score then becomes
+\begin{equation}
+S = 2 \sum_{i=0}^{31} u_i - 96,
+\end{equation}
+a sum of 32 two-bit numbers that maps onto a balanced tree of narrow unsigned adders. For the
+$90^\circ$ score the minus sign of the $-c^Q I$ term flips $e$, so both scores use the same
+structure. Fig.~\ref{fig:core} shows the datapath. Timing drove two redesigns. A first version
+summed each score through one long chain of signed adders and lowered the SoC to 63--64~MHz.
+The balanced unsigned tree cut the added area by over a third, but after synthesis it was still deep: by
+itself it reached only 60.5--65.4~MHz, and the SoC 61--65~MHz. We therefore split each tree
+with a pipeline register after its second level. The
+core latches the operands in cycle~1, registers the partial sums in cycle~2, and registers the
+result in cycle~3. Every instruction, \insn{setm} and \insn{getm} included, has a latency of
+three cycles.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  blk/.style={draw, rounded corners=1pt, fill=xfill, minimum height=5.5mm, align=center, inner sep=2pt},
+  reg/.style={draw, fill=white, minimum width=2mm, minimum height=9mm, inner sep=0pt},
+  >={Stealth[length=1.6mm]}]
+  \node[blk] (opa) {operand\\latch\\64 b};
+  \node[blk, right=of opa] (code) {$e{=}d{\oplus}m$\\$u{=}(\lnot e, e{\oplus}r)$\\$2{\times}32$ codes};
+  \node[blk, right=of code] (lo) {tree levels\\1--2\\$2{\times}8{\times}4$ b};
+  \node[reg, right=3mm of lo] (pr) {};
+  \node[blk, right=3mm of pr] (hi) {levels 3--5\\$2\sum u{-}96$};
+  \node[blk, right=of hi] (res) {result\\mux\\+ reg};
+  \node[blk, above=3mm of code, fill=white] (m) {marker $M$};
+  \draw[->] (opa) -- (code); \draw[->] (code) -- (lo); \draw[->] (lo) -- (pr);
+  \draw[->] (pr) -- (hi); \draw[->] (hi) -- (res); \draw[->] (m) -- (code);
+  \draw[->] (m.east) -| (res.north);
+  \node[below=1mm of opa, xgray] {cycle 1}; \node[below=1mm of lo, xgray] {cycle 2}; \node[below=1mm of hi, xgray] {cycle 3};
+\end{tikzpicture}
+\caption{Xsatlink core datapath (two scores in parallel), three-cycle latency.}
+\label{fig:core}
+\end{figure}
+
+\subsection{NEORV32 integration}
+A small adapter decodes CUSTOM-0 instructions with $\textit{funct7}=0000001$ and
+$\textit{funct3} = 0\texttt{xx}$ and starts the core. For every other instruction routed to the
+CFU it never asserts valid, so the CPU raises an illegal-instruction exception after its CFU
+timeout. A script combines core and adapter into single-file drop-in replacements for the
+NEORV32 CFU. One is for v1.13.8.2 and later, whose CFU has a third source port that Xsatlink
+leaves unused. The other is for older versions.
+
+\subsection{Software interface}
+A C header wraps the instructions in \texttt{.insn} inline assembly and also provides a
+bit-exact software model, selected with a macro, plus helpers that extract a window at any
+symbol position of a packed stream and pick the best hypothesis. A complete acquisition loop is
+\begin{lstlisting}[language=C]
+for (p = 0; p + 16 <= nsym; p++) {
+  xsat_window(stream, p, &lo, &hi);
+  s = xsat_best(xsat_qscore(lo, hi), &phase);
+  if (s >= threshold) break;      /* sync at p */
+}
+\end{lstlisting}
+
+% ------------------------------------------------------------------------------------------------
+\section{Verification}
+\label{sec:verif}
+
+Table~\ref{tab:verif} summarizes the four levels. A Python golden model defines the semantics.
+It generates a stateful 419-step vector sequence that covers the reset marker, all four
+rotations of the ASM with strong and weak decisions, extreme and patterned operands, random
+operands and four marker changes. The same sequence drives the VHDL unit testbench, the C
+model, and the real instructions in firmware on the complete processor. A mutation check plants
+a sign error in the $90^\circ$ score and requires the unit testbench to fail, which it does.
+Everything runs with GHDL~\cite{ghdl} and a single test script that reports each stage as PASS,
+FAIL or SKIPPED.
+
+\begin{table}[t]
+\caption{Verification levels}
+\label{tab:verif}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{6.1cm}@{}}
+\toprule
+Level & Checks \\
+\midrule
+Model & Identities $S_2{=}{-}S_0$, $S_3{=}{-}S_1$, $S_0{=}$\insn{bscore} and range, on 2000 random cases \\
+Unit & 419-step vector sequence through the NEORV32 drop-in; latency 3; six reserved encodings never complete; reserved \insn{setm} leaves $M$ unchanged \\
+Mutation & A planted sign error in the $90^\circ$ score is detected \\
+System & NEORV32 v1.13.8.2 running firmware: vectors through the real instructions and the C model, reserved encodings trap, five search kernels agree; 852 checks, 0 errors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup}
+We simulate the complete NEORV32 v1.13.8.2 processor in GHDL, using the default testbench
+configuration of the NEORV32 project: a dual-core RV32IMC (the second core idle) with, among
+others, Zba, Zbb, Zbkb and Zbs, a fast multiplier and barrel shifter, and instruction and data
+caches. The Xsatlink CFU is installed. Firmware is
+compiled with GCC 13.2 at \texttt{-O2} with Zbb enabled for the whole file, which can only help
+the software baselines. Cycles are read from \texttt{mcycle} on a second, warm-cache pass. For
+area and timing we synthesize the same NEORV32 SoC for a Lattice ECP5 (LFE5U-45F, speed grade~6)
+with GHDL, Yosys~\cite{yosys} and nextpnr~\cite{nextpnr}, at a 100~MHz target, with three
+placement seeds.
+
+\subsection{Performance}
+The firmware hides the ASM at symbol 173 of a QPSK soft stream behind a $90^\circ$ rotation,
+with two weak decisions. Each kernel scans 256 positions, scores the four hypotheses at each
+one, and keeps the best. The five kernels are:
+plain C (the reference model);
+8 tables of 256 entries per score (4~KB);
+a bit-sliced Zbb kernel that uses the identity
+$\sum (1{-}2e)(1{+}2r) = 16 - 2\,\mathrm{cpop}(e) + 2\,\mathrm{cpop}(r) - 4\,\mathrm{cpop}(e \land r)$
+on 16-symbol words, ten \insn{cpop} per position;
+a hard-decision \insn{xor}+\insn{cpop} kernel;
+and \insn{xsat.qscore}.
+Any conversion of the stream into a kernel's preferred layout happens before timing, which is
+the best case for software. All kernels found position 173 and phase $90^\circ$, and the three
+soft kernels returned the same score.
+
+Fig.~\ref{fig:cycles} and Table~\ref{tab:perf} show the cost. \insn{xsat.qscore} takes 129
+cycles per position against 127 for the hard-decision loop, so it delivers soft-decision
+quality at hard-decision cost. It is 2.1$\times$ faster than the bit-sliced Zbb kernel,
+4.5$\times$ faster than the table kernel and 14.4$\times$ faster than plain C. Most of the 129
+cycles are loop work, not the instruction: inside a timed block, \insn{xsat.qscore} costs 6
+cycles more than a \texttt{nop}. Extracting the 64-bit window from the stream and tracking the
+running best dominate, and the hard kernel pays a similar overhead.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_cycles.pdf}
+\caption{Cycles per search position on the NEORV32 (256 positions, warm caches). Hatched: hard
+decisions, about 0.8~dB worse detection. All others compute the same 2-bit soft score.}
+\label{fig:cycles}
+\end{figure}
+
+\begin{table}[t]
+\caption{Search cost on the NEORV32 (256 positions)}
+\label{tab:perf}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Kernel & Cycles & Per pos. & Ratio & Input \\
+\midrule
+Plain C & 474\,681 & 1854 & 14.4 & soft \\
+Tables (4 KB) & 148\,245 & 579 & 4.5 & soft \\
+Bit-sliced + Zbb & 69\,870 & 273 & 2.1 & soft \\
+\insn{xor}+\insn{cpop} & 32\,632 & 127 & 0.99 & hard \\
+\insn{xsat.qscore} & 33\,003 & 129 & 1 & soft \\
+\bottomrule
+\multicolumn{5}{@{}l}{Ratio: cycles relative to \insn{xsat.qscore}.}
+\end{tabular}
+\end{table}
+
+\subsection{Area and timing}
+Table~\ref{tab:area} lists the SoC in four variants. In a complete NEORV32 SoC, Xsatlink adds 346
+LUT4, 16 carry cells and 231 flip-flops, with no block RAM and no DSP. In none of the three seeds
+does the critical path pass through the unit. It stays in the multiplier or the instruction
+fetch path, as in the base SoC. Fmax is 1--3\% below the base SoC with the same seed. Synthesized
+out of context, the core alone needs 445 LUT4, 56 PFUMX and 197 flip-flops and reaches
+87.7--90.8~MHz, which is above the SoC around it. NEORV32's own example CFU, used as a control,
+costs more in both area and Fmax.
+
+The Zbb variant needs explanation. The fastest soft software depends on Zbb's single-cycle
+\insn{cpop}. With NEORV32's fast bit-manipulation option, its population count became the
+critical path in all three seeds of our flow and limited the SoC to about 16~MHz. This is a
+property of this NEORV32 version under this toolchain, not of Zbb as such. Still, it means the
+Zbb baseline cycle counts above were measured with a configuration that was costly in our
+synthesis.
+
+\begin{table}[t]
+\caption{NEORV32 SoC on ECP5 LFE5U-45F (seeds 1/2/3)}
+\label{tab:area}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Variant & LUT4 & CCU2C & FF & Fmax (MHz) \\
+\midrule
+Base (no CFU) & 3782 & 414 & 1853 & 82.7 / 82.0 / 81.1 \\
++ Zbb (fast) & 4176 & 490 & 1956 & 16.4 / 16.1 / 16.1 \\
++ example CFU & 4215 & 510 & 2145 & 70.0 / 79.4 / 78.2 \\
++ Xsatlink & 4128 & 430 & 2084 & 81.4 / 81.4 / 78.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What it means for a receiver}
+The CPU share of a continuous search is the symbol rate times the cycles per position, divided
+by the clock frequency. At 64~ksymbol/s (128~kbit/s QPSK) on a NEORV32 at 80~MHz, plain C would
+need 148\% of the CPU, the tables 46\%, the Zbb kernel 22\% (at a clock our Zbb synthesis did not
+reach), and \insn{xsat.qscore} 10\%, the same as the hard-decision loop. Once the receiver is
+locked, it only checks the expected position once per frame, and sync costs little with any
+method. The instruction matters during acquisition and reacquisition. Those are the moments
+when the link is weakest, and so the moments when the 0.8~dB of the soft input matter.
+
+% ------------------------------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+All results come from simulation and synthesis. We have not measured an FPGA board or power.
+The quality study assumes ideal AGC (the soft threshold is set relative to the true
+amplitude), ideal symbol timing, no frequency offset and AWGN only. It covers the fourfold phase
+ambiguity but not spectral inversion, which doubles the hypotheses and can be handled by scoring
+an I/Q-swapped window. The cycle counts belong to one processor configuration with caches. The
+ratio between kernels depends on loop overhead that they share only in part, and a tighter loop
+would lower all of them. Markers longer than 32~bits need two windows. The score is not Massey's
+optimum, which remains 1.2--1.3~dB better. Finally, our literature search was not exhaustive.
+We claim only that we did not find an equivalent instruction-set interface.
+
+% ------------------------------------------------------------------------------------------------
+\section{Artifact Availability}
+\label{sec:artifacts}
+The Xsatlink package (version 0.1.0) contains the specification, the portable VHDL core, the
+NEORV32 adapter and drop-ins, the unit testbench and vectors, the golden model, the C header
+and model, the demo and the NEORV32 firmware with all baselines, the quality study, and the
+synthesis script with the SoC wrapper. It is distributed through the ExtenSilica registry of
+RISC-V extension packages~\cite{extensilica} under the Apache-2.0 license. The raw outputs and
+the scripts that produce every table and figure in this paper are included in the package and
+in the source files of this preprint.
+
+\begin{flushleft}
+\footnotesize
+Registry entry (xsatlink 0.1.0): \textbf{[URL to be inserted]}\\
+Archived artifacts (Zenodo): \textbf{[DOI to be inserted]}
+\end{flushleft}
+
+% ------------------------------------------------------------------------------------------------
+\section{Conclusion}
+Xsatlink moves the core of sync-marker acquisition into one scalar RISC-V instruction: four
+QPSK phase hypotheses scored from 2-bit soft decisions. On the NEORV32 it gives soft-decision
+detection, about 0.8~dB better than hard decisions at the same false-alarm rate, at the cycle
+cost of the hard-decision loop. It is 2.1$\times$ faster than the fastest soft software we
+wrote, for 346 LUT4 and without becoming the critical path. Future work includes measurements
+on an FPGA board within a complete receiver chain, a Massey-style corrected score, longer
+markers, spectral inversion, and the remaining instructions of the original scope: CCSDS
+randomizer and CRC support.
+
+% ------------------------------------------------------------------------------------------------
+\section*{Funding and Competing Interests}
+\emph{Funding.} This research was conducted independently by the author.
+
+\emph{Competing interests.} The author is the founder of ExtenSilica, which operates the
+registry through which the Xsatlink package is distributed. The author declares no other
+competing interests related to this work.
+
+\section*{Acknowledgment}
+Generative AI (Claude, Anthropic) was used to assist with RTL and software implementation,
+simulation scripting and manuscript drafting. The author directed the work, verified the results
+and takes full responsibility for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,11 @@
+Xsatlink - soft-decision frame-sync instructions for RISC-V
+Copyright 2026 ExtenSilica
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+rtl/neorv32/ follows the Custom Functions Unit interface of the NEORV32 RISC-V
+processor (https://github.com/stnolting/neorv32, BSD-3-Clause). No NEORV32 source
+code is included in this package. rtl/xsatlink_core.vhd does not depend on NEORV32.
+
+The default marker 0x1ACFFC1D is the attached sync marker of CCSDS 131.0-B-5
+(TM Synchronization and Channel Coding, September 2023).

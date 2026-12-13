@@ -1,0 +1,2516 @@
+[
+{
+"op": "getm",
+"rs1": "00000000",
+"rs2": "00000000",
+"rd": "1acffc1d"
+},
+{
+"op": "qscore",
+"rs1": "aa0a2280",
+"rs2": "8a800aaa",
+"rd": "00e00020"
+},
+{
+"op": "bscore",
+"rs1": "aa0a2280",
+"rs2": "8a800aaa",
+"rd": "00000020"
+},
+{
+"op": "qscore",
+"rs1": "ff5f77d5",
+"rs2": "dfd55fff",
+"rd": "00a00060"
+},
+{
+"op": "bscore",
+"rs1": "ff5f77d5",
+"rs2": "dfd55fff",
+"rd": "00000060"
+},
+{
+"op": "qscore",
+"rs1": "8828aa02",
+"rs2": "08022888",
+"rd": "e0002000"
+},
+{
+"op": "bscore",
+"rs1": "8828aa02",
+"rs2": "08022888",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "dd7dff57",
+"rs2": "5d577ddd",
+"rd": "a0006000"
+},
+{
+"op": "bscore",
+"rs1": "dd7dff57",
+"rs2": "5d577ddd",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "00a0882a",
+"rs2": "202aa000",
+"rd": "002000e0"
+},
+{
+"op": "bscore",
+"rs1": "00a0882a",
+"rs2": "202aa000",
+"rd": "ffffffe0"
+},
+{
+"op": "qscore",
+"rs1": "55f5dd7f",
+"rs2": "757ff555",
+"rd": "006000a0"
+},
+{
+"op": "bscore",
+"rs1": "55f5dd7f",
+"rs2": "757ff555",
+"rd": "ffffffa0"
+},
+{
+"op": "qscore",
+"rs1": "228200a8",
+"rs2": "a2a88222",
+"rd": "2000e000"
+},
+{
+"op": "bscore",
+"rs1": "228200a8",
+"rs2": "a2a88222",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "77d755fd",
+"rs2": "f7fdd777",
+"rd": "6000a000"
+},
+{
+"op": "bscore",
+"rs1": "77d755fd",
+"rs2": "f7fdd777",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "00000000",
+"rs2": "00000000",
+"rd": "fe0602fa"
+},
+{
+"op": "bscore",
+"rs1": "00000000",
+"rs2": "00000000",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "ffffffff",
+"rs2": "ffffffff",
+"rd": "06eefa12"
+},
+{
+"op": "bscore",
+"rs1": "ffffffff",
+"rs2": "ffffffff",
+"rd": "00000012"
+},
+{
+"op": "qscore",
+"rs1": "55555555",
+"rs2": "55555555",
+"rd": "fa1206ee"
+},
+{
+"op": "bscore",
+"rs1": "55555555",
+"rs2": "55555555",
+"rd": "ffffffee"
+},
+{
+"op": "qscore",
+"rs1": "aaaaaaaa",
+"rs2": "aaaaaaaa",
+"rd": "02fafe06"
+},
+{
+"op": "bscore",
+"rs1": "aaaaaaaa",
+"rs2": "aaaaaaaa",
+"rd": "00000006"
+},
+{
+"op": "qscore",
+"rs1": "33333333",
+"rs2": "cccccccc",
+"rd": "feee0212"
+},
+{
+"op": "bscore",
+"rs1": "33333333",
+"rs2": "cccccccc",
+"rd": "00000012"
+},
+{
+"op": "qscore",
+"rs1": "0f0f0f0f",
+"rs2": "f0f0f0f0",
+"rd": "06fefa02"
+},
+{
+"op": "bscore",
+"rs1": "0f0f0f0f",
+"rs2": "f0f0f0f0",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "00000001",
+"rs2": "00000000",
+"rd": "000400fc"
+},
+{
+"op": "bscore",
+"rs1": "00000001",
+"rs2": "00000000",
+"rd": "fffffffc"
+},
+{
+"op": "qscore",
+"rs1": "00000000",
+"rs2": "80000000",
+"rd": "000400fc"
+},
+{
+"op": "bscore",
+"rs1": "00000000",
+"rs2": "80000000",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "8021404a",
+"rs2": "1d94ce90",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "da3f05ff",
+"rs2": "79d63dc1",
+"rd": "ec0414fc"
+},
+{
+"op": "bscore",
+"rs1": "68cb88fb",
+"rs2": "17c539a0",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "2a0d3a37",
+"rs2": "887224dc",
+"rd": "e6021afe"
+},
+{
+"op": "qscore",
+"rs1": "c5a3036c",
+"rs2": "b257c17f",
+"rd": "0408fcf8"
+},
+{
+"op": "qscore",
+"rs1": "d0f745a6",
+"rs2": "c511cb86",
+"rd": "1000f000"
+},
+{
+"op": "qscore",
+"rs1": "cd8e0c96",
+"rs2": "7d419f90",
+"rd": "e8f81808"
+},
+{
+"op": "bscore",
+"rs1": "6bc87582",
+"rs2": "52ae3144",
+"rd": "fffffff6"
+},
+{
+"op": "qscore",
+"rs1": "4f8c7fba",
+"rs2": "e70b1315",
+"rd": "0800f800"
+},
+{
+"op": "qscore",
+"rs1": "49d7802a",
+"rs2": "20a5ba0a",
+"rd": "0c0cf4f4"
+},
+{
+"op": "bscore",
+"rs1": "1b079a7b",
+"rs2": "5e3582d7",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "7a495a86",
+"rs2": "a57c21a8",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "17196ccd",
+"rs2": "c69bcefd",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "da1c8e9a",
+"rs2": "d7bc01fa",
+"rd": "fef2020e"
+},
+{
+"op": "qscore",
+"rs1": "b66ecb14",
+"rs2": "176866b6",
+"rd": "fcf4040c"
+},
+{
+"op": "qscore",
+"rs1": "fee512a3",
+"rs2": "b6df6904",
+"rd": "040cfcf4"
+},
+{
+"op": "bscore",
+"rs1": "79ecff68",
+"rs2": "347c2486",
+"rd": "ffffffe2"
+},
+{
+"op": "bscore",
+"rs1": "70d88b32",
+"rs2": "7f17367a",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "a8c695ef",
+"rs2": "dad0077d",
+"rd": "00000008"
+},
+{
+"op": "bscore",
+"rs1": "0f59a244",
+"rs2": "5d098ad0",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "03ea6504",
+"rs2": "0cdd6d24",
+"rd": "0000000c"
+},
+{
+"op": "bscore",
+"rs1": "7463ab76",
+"rs2": "3c4e926c",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "3727be91",
+"rs2": "dbd38370",
+"rd": "10e8f018"
+},
+{
+"op": "qscore",
+"rs1": "e7cf39e9",
+"rs2": "35448588",
+"rd": "0a02f6fe"
+},
+{
+"op": "bscore",
+"rs1": "44fc260f",
+"rs2": "4c8c55f8",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "3821629a",
+"rs2": "3060e12e",
+"rd": "fe0602fa"
+},
+{
+"op": "qscore",
+"rs1": "91017d84",
+"rs2": "b796b8a0",
+"rd": "f6020afe"
+},
+{
+"op": "bscore",
+"rs1": "8370a088",
+"rs2": "17553cea",
+"rd": "00000010"
+},
+{
+"op": "qscore",
+"rs1": "8be92531",
+"rs2": "3d667523",
+"rd": "fe0a02f6"
+},
+{
+"op": "bscore",
+"rs1": "ffebac4c",
+"rs2": "fae08239",
+"rd": "0000000a"
+},
+{
+"op": "bscore",
+"rs1": "f79ceba1",
+"rs2": "7df135f1",
+"rd": "00000006"
+},
+{
+"op": "bscore",
+"rs1": "072a6330",
+"rs2": "6cec85ed",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "319e8f73",
+"rs2": "ff2dbe9a",
+"rd": "fe0202fe"
+},
+{
+"op": "qscore",
+"rs1": "38f043a4",
+"rs2": "1d2c8aa7",
+"rd": "06fafa06"
+},
+{
+"op": "bscore",
+"rs1": "4f7300e2",
+"rs2": "7f85bc7b",
+"rd": "00000010"
+},
+{
+"op": "qscore",
+"rs1": "e46de5fd",
+"rs2": "35c5ca33",
+"rd": "14fcec04"
+},
+{
+"op": "qscore",
+"rs1": "7192b5ac",
+"rs2": "664dc38e",
+"rd": "1a06e6fa"
+},
+{
+"op": "qscore",
+"rs1": "60ca9006",
+"rs2": "9a85493f",
+"rd": "02eefe12"
+},
+{
+"op": "qscore",
+"rs1": "ba03da00",
+"rs2": "42920a6c",
+"rd": "fcf4040c"
+},
+{
+"op": "qscore",
+"rs1": "3aae9274",
+"rs2": "234c2bab",
+"rd": "08f8f808"
+},
+{
+"op": "qscore",
+"rs1": "00fe14b1",
+"rs2": "b6f4d4f8",
+"rd": "1e02e2fe"
+},
+{
+"op": "bscore",
+"rs1": "5ced72c4",
+"rs2": "066f9b34",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "3c75bcf8",
+"rs2": "eb04991f",
+"rd": "fcf80408"
+},
+{
+"op": "bscore",
+"rs1": "165571c4",
+"rs2": "be746f51",
+"rd": "00000004"
+},
+{
+"op": "bscore",
+"rs1": "634d6cb3",
+"rs2": "182cceff",
+"rd": "0000000c"
+},
+{
+"op": "bscore",
+"rs1": "349b74ea",
+"rs2": "b6aa90aa",
+"rd": "0000000a"
+},
+{
+"op": "qscore",
+"rs1": "91c899b7",
+"rs2": "ba9db9e1",
+"rd": "fc1404ec"
+},
+{
+"op": "bscore",
+"rs1": "1b938c14",
+"rs2": "0b941e54",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "6bfca886",
+"rs2": "6334f561",
+"rd": "ffffffec"
+},
+{
+"op": "bscore",
+"rs1": "a0cf6b8b",
+"rs2": "32b313d1",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "951062c4",
+"rs2": "4c6e262b",
+"rd": "fefe0202"
+},
+{
+"op": "bscore",
+"rs1": "4f5a4b67",
+"rs2": "1d14e4d8",
+"rd": "0000000a"
+},
+{
+"op": "bscore",
+"rs1": "1491b799",
+"rs2": "5d370249",
+"rd": "fffffffc"
+},
+{
+"op": "qscore",
+"rs1": "df7d2c4b",
+"rs2": "945b1f90",
+"rd": "dc002400"
+},
+{
+"op": "qscore",
+"rs1": "6d2af5c7",
+"rs2": "ec52aec0",
+"rd": "eaf6160a"
+},
+{
+"op": "qscore",
+"rs1": "e5348aff",
+"rs2": "4618e273",
+"rd": "0c14f4ec"
+},
+{
+"op": "bscore",
+"rs1": "83ee7608",
+"rs2": "d19a85c6",
+"rd": "0000000a"
+},
+{
+"op": "qscore",
+"rs1": "b7044b4e",
+"rs2": "3e53bbe4",
+"rd": "fe0202fe"
+},
+{
+"op": "qscore",
+"rs1": "12877030",
+"rs2": "6e456bd3",
+"rd": "00f4000c"
+},
+{
+"op": "qscore",
+"rs1": "d9ff0bef",
+"rs2": "a9558cb2",
+"rd": "f2fa0e06"
+},
+{
+"op": "qscore",
+"rs1": "21c397cc",
+"rs2": "0d76dc39",
+"rd": "0602fafe"
+},
+{
+"op": "bscore",
+"rs1": "cf921652",
+"rs2": "bf0d60b2",
+"rd": "00000014"
+},
+{
+"op": "bscore",
+"rs1": "c8c63c6e",
+"rs2": "fefdd646",
+"rd": "fffffff2"
+},
+{
+"op": "qscore",
+"rs1": "74a66ba2",
+"rs2": "0b0dd2d9",
+"rd": "0c00f400"
+},
+{
+"op": "qscore",
+"rs1": "eaa778b3",
+"rs2": "625c7579",
+"rd": "fe0a02f6"
+},
+{
+"op": "bscore",
+"rs1": "53f41dc2",
+"rs2": "f7bad7fe",
+"rd": "fffffff4"
+},
+{
+"op": "qscore",
+"rs1": "0d2acd94",
+"rs2": "f2360272",
+"rd": "0202fefe"
+},
+{
+"op": "bscore",
+"rs1": "2d35a4c0",
+"rs2": "ac6f7351",
+"rd": "fffffff0"
+},
+{
+"op": "qscore",
+"rs1": "6924e44e",
+"rs2": "504ca3a6",
+"rd": "001400ec"
+},
+{
+"op": "bscore",
+"rs1": "e9a60b43",
+"rs2": "7872e953",
+"rd": "ffffffe6"
+},
+{
+"op": "bscore",
+"rs1": "ac120934",
+"rs2": "17ce0864",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "e91dcc71",
+"rs2": "d557b764",
+"rd": "f20e0ef2"
+},
+{
+"op": "bscore",
+"rs1": "3af44b9e",
+"rs2": "130b88ce",
+"rd": "00000004"
+},
+{
+"op": "bscore",
+"rs1": "aee923ee",
+"rs2": "e4afef9f",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "cecf307d",
+"rs2": "c1d951ea",
+"rd": "04e8fc18"
+},
+{
+"op": "qscore",
+"rs1": "3eaad589",
+"rs2": "ec328f07",
+"rd": "14f8ec08"
+},
+{
+"op": "bscore",
+"rs1": "3a737b5c",
+"rs2": "9ec6439b",
+"rd": "00000022"
+},
+{
+"op": "bscore",
+"rs1": "aa7d669e",
+"rs2": "b9aba2e8",
+"rd": "00000006"
+},
+{
+"op": "bscore",
+"rs1": "494bbb9b",
+"rs2": "9a9f9af3",
+"rd": "00000016"
+},
+{
+"op": "qscore",
+"rs1": "43153016",
+"rs2": "cdf979ae",
+"rd": "faf2060e"
+},
+{
+"op": "qscore",
+"rs1": "953a9702",
+"rs2": "2e83b6ef",
+"rd": "f0001000"
+},
+{
+"op": "bscore",
+"rs1": "cc49a31d",
+"rs2": "473fc0e6",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "97083c15",
+"rs2": "91ddff14",
+"rd": "00000006"
+},
+{
+"op": "qscore",
+"rs1": "4ccd6b8d",
+"rs2": "b50fbb72",
+"rd": "0a0af6f6"
+},
+{
+"op": "qscore",
+"rs1": "e939c202",
+"rs2": "abf187f1",
+"rd": "fefa0206"
+},
+{
+"op": "qscore",
+"rs1": "b74e8f5e",
+"rs2": "257c4156",
+"rd": "fe1202ee"
+},
+{
+"op": "qscore",
+"rs1": "5255bf27",
+"rs2": "c3931a41",
+"rd": "f4000c00"
+},
+{
+"op": "bscore",
+"rs1": "5f7c0f54",
+"rs2": "0ae9777d",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "d92a70e5",
+"rs2": "3ea0d484",
+"rd": "04f8fc08"
+},
+{
+"op": "qscore",
+"rs1": "8df6dea5",
+"rs2": "d30f9b7e",
+"rd": "06fefa02"
+},
+{
+"op": "qscore",
+"rs1": "e1bab5f8",
+"rs2": "bc2d939f",
+"rd": "0efaf206"
+},
+{
+"op": "qscore",
+"rs1": "bcedf11d",
+"rs2": "d67d1a41",
+"rd": "0602fafe"
+},
+{
+"op": "bscore",
+"rs1": "0d0bb37a",
+"rs2": "f7486997",
+"rd": "fffffffe"
+},
+{
+"op": "qscore",
+"rs1": "82b7d384",
+"rs2": "006f3b69",
+"rd": "fa0e06f2"
+},
+{
+"op": "qscore",
+"rs1": "25d9bfc2",
+"rs2": "12f6b7df",
+"rd": "f8fc0804"
+},
+{
+"op": "bscore",
+"rs1": "4bfd99a9",
+"rs2": "482ffa83",
+"rd": "ffffffe8"
+},
+{
+"op": "bscore",
+"rs1": "c1c55257",
+"rs2": "96540e6d",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "64ac78c3",
+"rs2": "01f374cc",
+"rd": "f2060efa"
+},
+{
+"op": "bscore",
+"rs1": "9a5b1be3",
+"rs2": "b14ccd12",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "9ec589ce",
+"rs2": "6c669556",
+"rd": "ffffffe4"
+},
+{
+"op": "bscore",
+"rs1": "613c5d23",
+"rs2": "54e6c483",
+"rd": "ffffffec"
+},
+{
+"op": "qscore",
+"rs1": "983a1efe",
+"rs2": "c7caf23b",
+"rd": "1004f0fc"
+},
+{
+"op": "bscore",
+"rs1": "de9b11f3",
+"rs2": "dea0648c",
+"rd": "00000010"
+},
+{
+"op": "qscore",
+"rs1": "faa99b83",
+"rs2": "d6e264ac",
+"rd": "f6f60a0a"
+},
+{
+"op": "qscore",
+"rs1": "a0c9dd0f",
+"rs2": "23d1d8db",
+"rd": "0408fcf8"
+},
+{
+"op": "bscore",
+"rs1": "62717248",
+"rs2": "c8ff1c65",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "dbbd0294",
+"rs2": "02283241",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "f94b4e3d",
+"rs2": "ef5964ec",
+"rd": "00000016"
+},
+{
+"op": "qscore",
+"rs1": "0ff9044e",
+"rs2": "c3177b0b",
+"rd": "fafa0606"
+},
+{
+"op": "bscore",
+"rs1": "f13a734c",
+"rs2": "c6e1c071",
+"rd": "00000008"
+},
+{
+"op": "qscore",
+"rs1": "262501fd",
+"rs2": "6089542d",
+"rd": "160aeaf6"
+},
+{
+"op": "bscore",
+"rs1": "076f07a6",
+"rs2": "0e4506dd",
+"rd": "00000016"
+},
+{
+"op": "qscore",
+"rs1": "f674d71e",
+"rs2": "714d8dc5",
+"rd": "f6120aee"
+},
+{
+"op": "qscore",
+"rs1": "1148402b",
+"rs2": "9d48077d",
+"rd": "f80408fc"
+},
+{
+"op": "bscore",
+"rs1": "6218b68c",
+"rs2": "9dc516a8",
+"rd": "0000001a"
+},
+{
+"op": "qscore",
+"rs1": "d7eb8b8c",
+"rs2": "15e47184",
+"rd": "fa0606fa"
+},
+{
+"op": "qscore",
+"rs1": "08166dd3",
+"rs2": "f4fbae1e",
+"rd": "0804f8fc"
+},
+{
+"op": "qscore",
+"rs1": "6fffaa97",
+"rs2": "84c3465d",
+"rd": "f4fc0c04"
+},
+{
+"op": "qscore",
+"rs1": "c53983d6",
+"rs2": "5bfbb26a",
+"rd": "f2020efe"
+},
+{
+"op": "bscore",
+"rs1": "db90901c",
+"rs2": "deaf300a",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "564c2c89",
+"rs2": "4ca8b4d4",
+"rd": "f80c08f4"
+},
+{
+"op": "bscore",
+"rs1": "2e0b1b47",
+"rs2": "ba650b4d",
+"rd": "0000000c"
+},
+{
+"op": "bscore",
+"rs1": "ab8fcd6f",
+"rs2": "20997cd5",
+"rd": "fffffff6"
+},
+{
+"op": "bscore",
+"rs1": "471cedb4",
+"rs2": "1e1d605d",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "16c6bfe2",
+"rs2": "30db7ef5",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "6b553e6b",
+"rs2": "3965e64d",
+"rd": "fa1206ee"
+},
+{
+"op": "bscore",
+"rs1": "e7f68246",
+"rs2": "7db1d85a",
+"rd": "fffffff4"
+},
+{
+"op": "qscore",
+"rs1": "921bfe0a",
+"rs2": "be0d4ab9",
+"rd": "f8f4080c"
+},
+{
+"op": "bscore",
+"rs1": "3045e6ed",
+"rs2": "e09a38b1",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "78fada27",
+"rs2": "00628a20",
+"rd": "fa1206ee"
+},
+{
+"op": "bscore",
+"rs1": "1a18faa7",
+"rs2": "490862bb",
+"rd": "00000008"
+},
+{
+"op": "bscore",
+"rs1": "481894bc",
+"rs2": "2df0c52d",
+"rd": "fffffff2"
+},
+{
+"op": "qscore",
+"rs1": "d30a213b",
+"rs2": "bfc3559d",
+"rd": "fafe0602"
+},
+{
+"op": "qscore",
+"rs1": "0b22d347",
+"rs2": "2b78bb49",
+"rd": "f80c08f4"
+},
+{
+"op": "qscore",
+"rs1": "ebf9ed18",
+"rs2": "702f80ff",
+"rd": "f80c08f4"
+},
+{
+"op": "bscore",
+"rs1": "cde24292",
+"rs2": "2d69390e",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "5a3d1012",
+"rs2": "39437f2d",
+"rd": "e20a1ef6"
+},
+{
+"op": "bscore",
+"rs1": "65df9f8c",
+"rs2": "9ba2a57c",
+"rd": "fffffffc"
+},
+{
+"op": "qscore",
+"rs1": "e7619b54",
+"rs2": "6113cd00",
+"rd": "e60a1af6"
+},
+{
+"op": "qscore",
+"rs1": "9daa289c",
+"rs2": "a75d5777",
+"rd": "12faee06"
+},
+{
+"op": "bscore",
+"rs1": "3815cbd6",
+"rs2": "8c6eee37",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "d888cdd8",
+"rs2": "925f33bf",
+"rd": "f4fc0c04"
+},
+{
+"op": "qscore",
+"rs1": "f0aa5bdb",
+"rs2": "2aee953b",
+"rd": "10f8f008"
+},
+{
+"op": "bscore",
+"rs1": "21d3948a",
+"rs2": "68ec6010",
+"rd": "fffffff2"
+},
+{
+"op": "qscore",
+"rs1": "ca8af525",
+"rs2": "b0273a64",
+"rd": "fe0202fe"
+},
+{
+"op": "qscore",
+"rs1": "898d0d67",
+"rs2": "a22abdde",
+"rd": "e4101cf0"
+},
+{
+"op": "bscore",
+"rs1": "306eac66",
+"rs2": "eee0bcbd",
+"rd": "0000000c"
+},
+{
+"op": "bscore",
+"rs1": "1ec8cf58",
+"rs2": "1acaca1d",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "4837570c",
+"rs2": "ec0d1a6f",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "0dfa5069",
+"rs2": "bf847a9a",
+"rd": "fcfc0404"
+},
+{
+"op": "qscore",
+"rs1": "e4d33695",
+"rs2": "a3a75293",
+"rd": "0ce4f41c"
+},
+{
+"op": "bscore",
+"rs1": "b2fc7d0a",
+"rs2": "dd6015a3",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "64055acf",
+"rs2": "2a0c0bab",
+"rd": "1202eefe"
+},
+{
+"op": "qscore",
+"rs1": "ad251faa",
+"rs2": "fdf4fd10",
+"rd": "f4100cf0"
+},
+{
+"op": "bscore",
+"rs1": "8b160680",
+"rs2": "3a80ff59",
+"rd": "00000008"
+},
+{
+"op": "qscore",
+"rs1": "081ae88f",
+"rs2": "dd6c9fba",
+"rd": "fef6020a"
+},
+{
+"op": "qscore",
+"rs1": "8f264ca7",
+"rs2": "afe963bb",
+"rd": "0ce8f418"
+},
+{
+"op": "bscore",
+"rs1": "9f2204cf",
+"rs2": "56e62a95",
+"rd": "00000000"
+},
+{
+"op": "bscore",
+"rs1": "86a2c1de",
+"rs2": "69bd6c63",
+"rd": "fffffff4"
+},
+{
+"op": "qscore",
+"rs1": "0f4efdf8",
+"rs2": "edd2d1f9",
+"rd": "faf2060e"
+},
+{
+"op": "bscore",
+"rs1": "f72f6846",
+"rs2": "51dec4ac",
+"rd": "0000000a"
+},
+{
+"op": "bscore",
+"rs1": "c811674d",
+"rs2": "cccd0bb1",
+"rd": "0000001a"
+},
+{
+"op": "qscore",
+"rs1": "ab6ecdd2",
+"rs2": "a91d6580",
+"rd": "f2fe0e02"
+},
+{
+"op": "bscore",
+"rs1": "d20737e6",
+"rs2": "7a3ed0ab",
+"rd": "00000008"
+},
+{
+"op": "bscore",
+"rs1": "668f1f23",
+"rs2": "8c74c94e",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "97283bc1",
+"rs2": "356a0dc0",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "70c36ab6",
+"rs2": "37272845",
+"rd": "fffffff2"
+},
+{
+"op": "bscore",
+"rs1": "ebd17bbb",
+"rs2": "20604f0d",
+"rd": "00000008"
+},
+{
+"op": "qscore",
+"rs1": "30f6352e",
+"rs2": "74a47d33",
+"rd": "0c0cf4f4"
+},
+{
+"op": "qscore",
+"rs1": "6efa1cc8",
+"rs2": "0b2cd2b4",
+"rd": "1804e8fc"
+},
+{
+"op": "bscore",
+"rs1": "701ff202",
+"rs2": "c070a14f",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "44d24104",
+"rs2": "ea504a37",
+"rd": "16f6ea0a"
+},
+{
+"op": "qscore",
+"rs1": "94c254f1",
+"rs2": "a13615c2",
+"rd": "1408ecf8"
+},
+{
+"op": "bscore",
+"rs1": "a49e396e",
+"rs2": "ec31bd52",
+"rd": "fffffff6"
+},
+{
+"op": "qscore",
+"rs1": "61ed6fe1",
+"rs2": "14be7cfb",
+"rd": "fcfc0404"
+},
+{
+"op": "bscore",
+"rs1": "1e48cbe0",
+"rs2": "82e3fce7",
+"rd": "00000008"
+},
+{
+"op": "bscore",
+"rs1": "a7847691",
+"rs2": "470e8fd9",
+"rd": "0000000e"
+},
+{
+"op": "qscore",
+"rs1": "718fd32c",
+"rs2": "0ebcb0c5",
+"rd": "060efaf2"
+},
+{
+"op": "qscore",
+"rs1": "98e83b00",
+"rs2": "93e32ca6",
+"rd": "f2f60e0a"
+},
+{
+"op": "bscore",
+"rs1": "707cbde0",
+"rs2": "fc73d123",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "7fbc3392",
+"rs2": "4c8d7d9a",
+"rd": "e6ee1a12"
+},
+{
+"op": "qscore",
+"rs1": "ebd16075",
+"rs2": "6562107f",
+"rd": "0afef602"
+},
+{
+"op": "qscore",
+"rs1": "a61e5597",
+"rs2": "d47f76d3",
+"rd": "06fefa02"
+},
+{
+"op": "qscore",
+"rs1": "7eda47c3",
+"rs2": "adb4ba73",
+"rd": "12eeee12"
+},
+{
+"op": "bscore",
+"rs1": "911e933f",
+"rs2": "74acbd04",
+"rd": "ffffffe2"
+},
+{
+"op": "bscore",
+"rs1": "0a7516ef",
+"rs2": "5aba3bd5",
+"rd": "fffffff2"
+},
+{
+"op": "bscore",
+"rs1": "e76dee1e",
+"rs2": "092fec3d",
+"rd": "fffffff6"
+},
+{
+"op": "bscore",
+"rs1": "b4d6543d",
+"rs2": "c342183b",
+"rd": "0000000a"
+},
+{
+"op": "bscore",
+"rs1": "299dc9b0",
+"rs2": "64900d7d",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "939bdd4b",
+"rs2": "413f57a8",
+"rd": "ffffffec"
+},
+{
+"op": "bscore",
+"rs1": "19575a6e",
+"rs2": "a0da7584",
+"rd": "fffffff0"
+},
+{
+"op": "bscore",
+"rs1": "74d1f1df",
+"rs2": "409a0393",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "c0dcb40d",
+"rs2": "e43a89b6",
+"rd": "0e02f2fe"
+},
+{
+"op": "bscore",
+"rs1": "51e9cd27",
+"rs2": "34a53f15",
+"rd": "ffffffdc"
+},
+{
+"op": "bscore",
+"rs1": "f879562f",
+"rs2": "fdde4818",
+"rd": "00000002"
+},
+{
+"op": "bscore",
+"rs1": "bd7eba3c",
+"rs2": "a12b6a26",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "20eaf6ea",
+"rs2": "84f2146c",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "7b06ca74",
+"rs2": "712d7f52",
+"rd": "fffffff2"
+},
+{
+"op": "qscore",
+"rs1": "673a4a76",
+"rs2": "703db986",
+"rd": "0818f8e8"
+},
+{
+"op": "qscore",
+"rs1": "3428fb1e",
+"rs2": "88c7f4d8",
+"rd": "ea0616fa"
+},
+{
+"op": "setm",
+"rs1": "00000000",
+"rs2": "d1644a6d",
+"rd": "1acffc1d"
+},
+{
+"op": "getm",
+"rs1": "eaa7d9ad",
+"rs2": "450b64cb",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "55555555",
+"rs2": "55555555",
+"rd": "00a00060"
+},
+{
+"op": "qscore",
+"rs1": "77777777",
+"rs2": "77777777",
+"rd": "a0006000"
+},
+{
+"op": "qscore",
+"rs1": "ffffffff",
+"rs2": "ffffffff",
+"rd": "006000a0"
+},
+{
+"op": "qscore",
+"rs1": "dddddddd",
+"rs2": "dddddddd",
+"rd": "6000a000"
+},
+{
+"op": "bscore",
+"rs1": "d3c68f86",
+"rs2": "340c50ca",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "0aa4f4d4",
+"rs2": "79edf5f3",
+"rd": "0206fefa"
+},
+{
+"op": "bscore",
+"rs1": "cf619361",
+"rs2": "ae62c86f",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "2130b9ad",
+"rs2": "03a5a446",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "d8e9ee9c",
+"rs2": "892e20d1",
+"rd": "2606dafa"
+},
+{
+"op": "bscore",
+"rs1": "58b204e4",
+"rs2": "fc2a8c35",
+"rd": "00000000"
+},
+{
+"op": "bscore",
+"rs1": "9c529432",
+"rs2": "88ad9751",
+"rd": "00000014"
+},
+{
+"op": "bscore",
+"rs1": "56c18867",
+"rs2": "5d86bfe3",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "2848644d",
+"rs2": "5bc5c350",
+"rd": "00e80018"
+},
+{
+"op": "bscore",
+"rs1": "0ccc5461",
+"rs2": "d8bb3518",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "b9ded327",
+"rs2": "86860365",
+"rd": "f8fc0804"
+},
+{
+"op": "bscore",
+"rs1": "0c81293d",
+"rs2": "4c76d944",
+"rd": "00000012"
+},
+{
+"op": "bscore",
+"rs1": "40c11239",
+"rs2": "763213d8",
+"rd": "0000000e"
+},
+{
+"op": "qscore",
+"rs1": "77699960",
+"rs2": "2b1efc8e",
+"rd": "000400fc"
+},
+{
+"op": "bscore",
+"rs1": "eda3b4f0",
+"rs2": "f1601bdb",
+"rd": "fffffff2"
+},
+{
+"op": "bscore",
+"rs1": "8ac5864c",
+"rs2": "819e6b83",
+"rd": "00000004"
+},
+{
+"op": "bscore",
+"rs1": "68a2ccec",
+"rs2": "61a9331a",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "a9ac8cd8",
+"rs2": "3ad1ad3a",
+"rd": "1c0ce4f4"
+},
+{
+"op": "qscore",
+"rs1": "25b24b5d",
+"rs2": "46ea53a8",
+"rd": "f6f60a0a"
+},
+{
+"op": "bscore",
+"rs1": "af96db21",
+"rs2": "b2178e39",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "a9d735a3",
+"rs2": "24f4b9ce",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "34d66c20",
+"rs2": "d79e02dc",
+"rd": "08fcf804"
+},
+{
+"op": "qscore",
+"rs1": "bc40ede2",
+"rs2": "f74f10ce",
+"rd": "0810f8f0"
+},
+{
+"op": "qscore",
+"rs1": "33c02570",
+"rs2": "12a0345e",
+"rd": "f0f4100c"
+},
+{
+"op": "qscore",
+"rs1": "5dc0deec",
+"rs2": "0cbb3c19",
+"rd": "1e0ae2f6"
+},
+{
+"op": "qscore",
+"rs1": "d3ec86b6",
+"rs2": "1bc3337d",
+"rd": "f81008f0"
+},
+{
+"op": "bscore",
+"rs1": "0b43db5d",
+"rs2": "581e56bb",
+"rd": "00000008"
+},
+{
+"op": "qscore",
+"rs1": "558a018e",
+"rs2": "8fe9f7b1",
+"rd": "0a02f6fe"
+},
+{
+"op": "qscore",
+"rs1": "18db833d",
+"rs2": "10c84915",
+"rd": "14f0ec10"
+},
+{
+"op": "qscore",
+"rs1": "e7e2a35b",
+"rs2": "ce0333f9",
+"rd": "f4180ce8"
+},
+{
+"op": "bscore",
+"rs1": "83200eb4",
+"rs2": "62f0da67",
+"rd": "fffffffc"
+},
+{
+"op": "qscore",
+"rs1": "3b914ee0",
+"rs2": "8e24b524",
+"rd": "fcfc0404"
+},
+{
+"op": "bscore",
+"rs1": "5feab72a",
+"rs2": "b24cbcda",
+"rd": "ffffffea"
+},
+{
+"op": "qscore",
+"rs1": "77f66084",
+"rs2": "a08eebac",
+"rd": "f40c0cf4"
+},
+{
+"op": "qscore",
+"rs1": "fb2f8dff",
+"rs2": "67936d2a",
+"rd": "fa1a06e6"
+},
+{
+"op": "qscore",
+"rs1": "2b488584",
+"rs2": "05abc0e1",
+"rd": "04f4fc0c"
+},
+{
+"op": "bscore",
+"rs1": "c9ef3017",
+"rs2": "dde113db",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "610594b6",
+"rs2": "995e55d9",
+"rd": "00000026"
+},
+{
+"op": "bscore",
+"rs1": "f34f9aca",
+"rs2": "58f79c75",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "bfd0a88a",
+"rs2": "52ddc326",
+"rd": "0c08f4f8"
+},
+{
+"op": "setm",
+"rs1": "ffffffff",
+"rs2": "5c6e8134",
+"rd": "00000000"
+},
+{
+"op": "getm",
+"rs1": "a1e56304",
+"rs2": "37c21749",
+"rd": "ffffffff"
+},
+{
+"op": "qscore",
+"rs1": "ffffffff",
+"rs2": "ffffffff",
+"rd": "00a00060"
+},
+{
+"op": "qscore",
+"rs1": "dddddddd",
+"rs2": "dddddddd",
+"rd": "a0006000"
+},
+{
+"op": "qscore",
+"rs1": "55555555",
+"rs2": "55555555",
+"rd": "006000a0"
+},
+{
+"op": "qscore",
+"rs1": "77777777",
+"rs2": "77777777",
+"rd": "6000a000"
+},
+{
+"op": "bscore",
+"rs1": "5216e5e9",
+"rs2": "670a4071",
+"rd": "ffffffe8"
+},
+{
+"op": "bscore",
+"rs1": "2830eaca",
+"rs2": "9851c347",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "f1878c0a",
+"rs2": "64ea7920",
+"rd": "00000000"
+},
+{
+"op": "bscore",
+"rs1": "2551483f",
+"rs2": "46a66195",
+"rd": "ffffffe0"
+},
+{
+"op": "qscore",
+"rs1": "3e6024c8",
+"rs2": "5421855c",
+"rd": "001800e8"
+},
+{
+"op": "bscore",
+"rs1": "a844ac9b",
+"rs2": "b8611c10",
+"rd": "fffffff6"
+},
+{
+"op": "bscore",
+"rs1": "24c1bc7e",
+"rs2": "743c8641",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "bcde44dd",
+"rs2": "2a5536ee",
+"rd": "f4000c00"
+},
+{
+"op": "bscore",
+"rs1": "840cf4e7",
+"rs2": "777616bd",
+"rd": "fffffffe"
+},
+{
+"op": "qscore",
+"rs1": "e2f16136",
+"rs2": "ab128069",
+"rd": "0804f8fc"
+},
+{
+"op": "bscore",
+"rs1": "693cb858",
+"rs2": "9408addc",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "4f3dbccd",
+"rs2": "6f29d2fc",
+"rd": "eeea1216"
+},
+{
+"op": "bscore",
+"rs1": "ede0d5c3",
+"rs2": "393154df",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "78da07b3",
+"rs2": "0044bb9a",
+"rd": "00000002"
+},
+{
+"op": "bscore",
+"rs1": "80d0557b",
+"rs2": "6fb9cce9",
+"rd": "00000000"
+},
+{
+"op": "qscore",
+"rs1": "cbb5f514",
+"rs2": "b537624e",
+"rd": "1206eefa"
+},
+{
+"op": "qscore",
+"rs1": "49841c5e",
+"rs2": "f1c1330e",
+"rd": "f4080cf8"
+},
+{
+"op": "qscore",
+"rs1": "f9022bb8",
+"rs2": "fe520f3a",
+"rd": "06eafa16"
+},
+{
+"op": "qscore",
+"rs1": "c8da4da1",
+"rs2": "c5acdfed",
+"rd": "d8f82808"
+},
+{
+"op": "qscore",
+"rs1": "df196cf2",
+"rs2": "8e326892",
+"rd": "f8f80808"
+},
+{
+"op": "bscore",
+"rs1": "172c60b3",
+"rs2": "cdfa32c7",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "aba7a830",
+"rs2": "164bd366",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "22f995fb",
+"rs2": "14116d0b",
+"rd": "fa0a06f6"
+},
+{
+"op": "qscore",
+"rs1": "41336e86",
+"rs2": "ec6eed2d",
+"rd": "fcf80408"
+},
+{
+"op": "qscore",
+"rs1": "d7a5342f",
+"rs2": "5367227b",
+"rd": "2202defe"
+},
+{
+"op": "qscore",
+"rs1": "e4819c23",
+"rs2": "8367a573",
+"rd": "1004f0fc"
+},
+{
+"op": "bscore",
+"rs1": "cfa37d10",
+"rs2": "79f2af12",
+"rd": "0000000e"
+},
+{
+"op": "qscore",
+"rs1": "f83a7b17",
+"rs2": "ad0f426e",
+"rd": "0ef2f20e"
+},
+{
+"op": "bscore",
+"rs1": "49c74ca8",
+"rs2": "afb4db2e",
+"rd": "0000000c"
+},
+{
+"op": "bscore",
+"rs1": "8b82d583",
+"rs2": "6bc18891",
+"rd": "fffffffa"
+},
+{
+"op": "qscore",
+"rs1": "8717f3cd",
+"rs2": "e072be85",
+"rd": "06f6fa0a"
+},
+{
+"op": "bscore",
+"rs1": "c02a6a3e",
+"rs2": "d577513e",
+"rd": "fffffffe"
+},
+{
+"op": "qscore",
+"rs1": "fb928f76",
+"rs2": "e4063978",
+"rd": "10f8f008"
+},
+{
+"op": "qscore",
+"rs1": "c6fcaff5",
+"rs2": "0a7e38ad",
+"rd": "fce80418"
+},
+{
+"op": "qscore",
+"rs1": "58d9d8ee",
+"rs2": "2d245666",
+"rd": "f4100cf0"
+},
+{
+"op": "bscore",
+"rs1": "cfa7a0f8",
+"rs2": "01aee18b",
+"rd": "00000014"
+},
+{
+"op": "bscore",
+"rs1": "24c968cf",
+"rs2": "b5c96bd0",
+"rd": "00000000"
+},
+{
+"op": "bscore",
+"rs1": "18d1d01f",
+"rs2": "ba070f2a",
+"rd": "00000002"
+},
+{
+"op": "qscore",
+"rs1": "9d048e95",
+"rs2": "b418a8af",
+"rd": "ee0612fa"
+},
+{
+"op": "qscore",
+"rs1": "167601db",
+"rs2": "3c9ddc96",
+"rd": "f20a0ef6"
+},
+{
+"op": "setm",
+"rs1": "034776c7",
+"rs2": "db048b47",
+"rd": "ffffffff"
+},
+{
+"op": "getm",
+"rs1": "864dcb16",
+"rs2": "6c236c7c",
+"rd": "034776c7"
+},
+{
+"op": "qscore",
+"rs1": "fd5df555",
+"rs2": "fd5f7dfd",
+"rd": "00a00060"
+},
+{
+"op": "qscore",
+"rs1": "d575d777",
+"rs2": "d57df5d5",
+"rd": "a0006000"
+},
+{
+"op": "qscore",
+"rs1": "57f75fff",
+"rs2": "57f5d757",
+"rd": "006000a0"
+},
+{
+"op": "qscore",
+"rs1": "7fdf7ddd",
+"rs2": "7fd75f7f",
+"rd": "6000a000"
+},
+{
+"op": "qscore",
+"rs1": "a764133d",
+"rs2": "72367719",
+"rd": "f6120aee"
+},
+{
+"op": "qscore",
+"rs1": "f4305127",
+"rs2": "a84e93b8",
+"rd": "f2f60e0a"
+},
+{
+"op": "bscore",
+"rs1": "eb51c4b0",
+"rs2": "6f12f641",
+"rd": "0000000a"
+},
+{
+"op": "qscore",
+"rs1": "66b1d690",
+"rs2": "d7eebe9f",
+"rd": "f2060efa"
+},
+{
+"op": "bscore",
+"rs1": "ab85c59a",
+"rs2": "f3fdec1e",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "da63c1bf",
+"rs2": "21aff6fd",
+"rd": "ecf81408"
+},
+{
+"op": "bscore",
+"rs1": "dc6e020e",
+"rs2": "d5a2291f",
+"rd": "00000004"
+},
+{
+"op": "bscore",
+"rs1": "53f494a7",
+"rs2": "9582b257",
+"rd": "ffffffe0"
+},
+{
+"op": "bscore",
+"rs1": "86c09022",
+"rs2": "2534a0b9",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "7fa9124e",
+"rs2": "7df60160",
+"rd": "fffffffc"
+},
+{
+"op": "bscore",
+"rs1": "a86b019a",
+"rs2": "c5854eec",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "99c3c381",
+"rs2": "8d69dc20",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "b54d4475",
+"rs2": "d6a319a4",
+"rd": "eeee1212"
+},
+{
+"op": "bscore",
+"rs1": "08e6dd7e",
+"rs2": "ba0fba17",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "c2c2132a",
+"rs2": "b05b6ae9",
+"rd": "faf2060e"
+},
+{
+"op": "bscore",
+"rs1": "69738574",
+"rs2": "a6cad95f",
+"rd": "fffffffe"
+},
+{
+"op": "qscore",
+"rs1": "97bcf3dc",
+"rs2": "5d64cb5e",
+"rd": "0612faee"
+},
+{
+"op": "bscore",
+"rs1": "f2a50fe3",
+"rs2": "dabf5150",
+"rd": "fffffff2"
+},
+{
+"op": "bscore",
+"rs1": "7f48b4b7",
+"rs2": "a5734179",
+"rd": "00000016"
+},
+{
+"op": "bscore",
+"rs1": "19168d7c",
+"rs2": "4d02aee2",
+"rd": "00000006"
+},
+{
+"op": "qscore",
+"rs1": "a6333ed0",
+"rs2": "3ae78947",
+"rd": "1612eaee"
+},
+{
+"op": "bscore",
+"rs1": "7c5b264f",
+"rs2": "cc244ee0",
+"rd": "00000012"
+},
+{
+"op": "bscore",
+"rs1": "b64562a5",
+"rs2": "e2b9213f",
+"rd": "00000008"
+},
+{
+"op": "bscore",
+"rs1": "cebf3a7d",
+"rs2": "12f6d6ab",
+"rd": "ffffffe8"
+},
+{
+"op": "bscore",
+"rs1": "c4f0a461",
+"rs2": "408e6562",
+"rd": "00000006"
+},
+{
+"op": "qscore",
+"rs1": "55578b97",
+"rs2": "66ce59a8",
+"rd": "fc0404fc"
+},
+{
+"op": "qscore",
+"rs1": "f80e7f30",
+"rs2": "4f7a4466",
+"rd": "0a02f6fe"
+},
+{
+"op": "qscore",
+"rs1": "02dc38ba",
+"rs2": "7d370bc7",
+"rd": "1606eafa"
+},
+{
+"op": "qscore",
+"rs1": "98f748cb",
+"rs2": "0bddceef",
+"rd": "0c18f4e8"
+},
+{
+"op": "bscore",
+"rs1": "53294020",
+"rs2": "5bdba6b5",
+"rd": "fffffff6"
+},
+{
+"op": "bscore",
+"rs1": "344c16d5",
+"rs2": "5e49af9b",
+"rd": "00000006"
+},
+{
+"op": "bscore",
+"rs1": "5e281223",
+"rs2": "ee730310",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "b58862d4",
+"rs2": "fbc736eb",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "bbd1d695",
+"rs2": "07400770",
+"rd": "06fefa02"
+},
+{
+"op": "qscore",
+"rs1": "b2260e0d",
+"rs2": "614bac6b",
+"rd": "0efef202"
+},
+{
+"op": "qscore",
+"rs1": "9284d357",
+"rs2": "1fac3abc",
+"rd": "eefa1206"
+},
+{
+"op": "qscore",
+"rs1": "5f65ce95",
+"rs2": "c07ee66c",
+"rd": "f0fc1004"
+},
+{
+"op": "qscore",
+"rs1": "4f922158",
+"rs2": "a7b56388",
+"rd": "1206eefa"
+},
+{
+"op": "qscore",
+"rs1": "15104737",
+"rs2": "f2bca8a7",
+"rd": "e2061efa"
+},
+{
+"op": "bscore",
+"rs1": "bd92b31e",
+"rs2": "b3ea60bc",
+"rd": "00000016"
+},
+{
+"op": "setm",
+"rs1": "26e4af10",
+"rs2": "bb6d2f1a",
+"rd": "034776c7"
+},
+{
+"op": "getm",
+"rs1": "fdb0dd0c",
+"rs2": "0e791d98",
+"rd": "26e4af10"
+},
+{
+"op": "qscore",
+"rs1": "5d7f7d75",
+"rs2": "55d5ff77",
+"rd": "00a00060"
+},
+{
+"op": "qscore",
+"rs1": "75fdf5f7",
+"rs2": "7757ddff",
+"rd": "a0006000"
+},
+{
+"op": "qscore",
+"rs1": "f7d5d7df",
+"rs2": "ff7f55dd",
+"rd": "006000a0"
+},
+{
+"op": "qscore",
+"rs1": "df575f5d",
+"rs2": "ddfd7755",
+"rd": "6000a000"
+},
+{
+"op": "qscore",
+"rs1": "ba22da6e",
+"rs2": "0b7c70be",
+"rd": "0814f8ec"
+},
+{
+"op": "qscore",
+"rs1": "e520db78",
+"rs2": "064eafd1",
+"rd": "000800f8"
+},
+{
+"op": "qscore",
+"rs1": "f87f7f1e",
+"rs2": "1b9c793e",
+"rd": "0af6f60a"
+},
+{
+"op": "bscore",
+"rs1": "d440b52b",
+"rs2": "ea85be68",
+"rd": "0000000a"
+},
+{
+"op": "qscore",
+"rs1": "3c84caab",
+"rs2": "da9e077f",
+"rd": "020afef6"
+},
+{
+"op": "qscore",
+"rs1": "b14b7916",
+"rs2": "b5f6f692",
+"rd": "04ecfc14"
+},
+{
+"op": "bscore",
+"rs1": "b8733b07",
+"rs2": "16de4b6d",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "f4203e5d",
+"rs2": "5301baba",
+"rd": "0000000e"
+},
+{
+"op": "bscore",
+"rs1": "c19c16f5",
+"rs2": "f07a3824",
+"rd": "fffffff8"
+},
+{
+"op": "qscore",
+"rs1": "bd57a3ce",
+"rs2": "efc67f8e",
+"rd": "0c0cf4f4"
+},
+{
+"op": "bscore",
+"rs1": "4aa1bb08",
+"rs2": "efb4d63f",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "054c6b0c",
+"rs2": "55bf2dd4",
+"rd": "00000006"
+},
+{
+"op": "qscore",
+"rs1": "5bcf4823",
+"rs2": "dbfd6e40",
+"rd": "1af6e60a"
+},
+{
+"op": "qscore",
+"rs1": "0b4fb02d",
+"rs2": "4aa78b94",
+"rd": "08f0f810"
+},
+{
+"op": "qscore",
+"rs1": "122e29f7",
+"rs2": "46ce1b66",
+"rd": "f4e40c1c"
+},
+{
+"op": "qscore",
+"rs1": "ab00965b",
+"rs2": "35f94339",
+"rd": "160eeaf2"
+},
+{
+"op": "bscore",
+"rs1": "f0ac956d",
+"rs2": "c3605b73",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "d9c4a976",
+"rs2": "b3904252",
+"rd": "00000006"
+},
+{
+"op": "bscore",
+"rs1": "54997b29",
+"rs2": "3b9e6908",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "c0658e0e",
+"rs2": "22dcf2cc",
+"rd": "fffffffa"
+},
+{
+"op": "bscore",
+"rs1": "cff39d89",
+"rs2": "24f741c6",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "1281a477",
+"rs2": "bb119a52",
+"rd": "00000000"
+},
+{
+"op": "bscore",
+"rs1": "d4ea687f",
+"rs2": "420cbce6",
+"rd": "0000000e"
+},
+{
+"op": "qscore",
+"rs1": "5ddc1189",
+"rs2": "24d57c2e",
+"rd": "fae6061a"
+},
+{
+"op": "qscore",
+"rs1": "638dbb05",
+"rs2": "4bb50aed",
+"rd": "f6020afe"
+},
+{
+"op": "qscore",
+"rs1": "17f23567",
+"rs2": "d76c3d0d",
+"rd": "f4040cfc"
+},
+{
+"op": "qscore",
+"rs1": "3732ebca",
+"rs2": "ba20106c",
+"rd": "f61a0ae6"
+},
+{
+"op": "qscore",
+"rs1": "59e538d2",
+"rs2": "e4fe896b",
+"rd": "f6fe0a02"
+},
+{
+"op": "qscore",
+"rs1": "04d4a0c2",
+"rs2": "b3528d18",
+"rd": "e4181ce8"
+},
+{
+"op": "bscore",
+"rs1": "47f95c0c",
+"rs2": "e1437da8",
+"rd": "fffffff8"
+},
+{
+"op": "bscore",
+"rs1": "db409035",
+"rs2": "d9a675c7",
+"rd": "00000004"
+},
+{
+"op": "bscore",
+"rs1": "3f82f2f8",
+"rs2": "d36803dd",
+"rd": "ffffffe8"
+},
+{
+"op": "bscore",
+"rs1": "a5a5137f",
+"rs2": "a9a29b41",
+"rd": "fffffff4"
+},
+{
+"op": "bscore",
+"rs1": "1e03a45f",
+"rs2": "58a9e351",
+"rd": "0000000c"
+},
+{
+"op": "qscore",
+"rs1": "03174e9d",
+"rs2": "bb8594e7",
+"rd": "1206eefa"
+},
+{
+"op": "qscore",
+"rs1": "eeef0844",
+"rs2": "60aaf08d",
+"rd": "04f8fc08"
+},
+{
+"op": "bscore",
+"rs1": "31da710c",
+"rs2": "8e23f29b",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "75f08fc8",
+"rs2": "93a5e4eb",
+"rd": "fffffffe"
+},
+{
+"op": "bscore",
+"rs1": "0b260d70",
+"rs2": "820341a5",
+"rd": "00000004"
+},
+{
+"op": "qscore",
+"rs1": "76536043",
+"rs2": "d7ccc553",
+"rd": "08fcf804"
+},
+{
+"op": "setm",
+"rs1": "1acffc1d",
+"rs2": "00000000",
+"rd": "26e4af10"
+},
+{
+"op": "getm",
+"rs1": "00000000",
+"rs2": "00000000",
+"rd": "1acffc1d"
+}
+]

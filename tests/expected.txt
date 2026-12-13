@@ -1,0 +1,4 @@
+Stream: 300 QPSK symbols, ASM 0x1ACFFC1D at symbol 201, carrier phase 270 deg, 2 decisions wrong
+Highest score on random data before the marker: 38 / 96
+Sync at symbol 201, phase 270 deg, score 84 / 96 (threshold 64)
+qscore = 0x5404ACFC  (S0=-4 S1=-84 S2=4 S3=84), bscore = -4

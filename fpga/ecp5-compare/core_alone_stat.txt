@@ -1,0 +1,20 @@
+
+3. Printing statistics.
+
+=== xsatlink_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      482 wires
+     1149 wire bits
+      482 public wires
+     1149 public wire bits
+        8 ports
+      103 port bits
+      722 cells
+       16   CCU2C
+        8   L6MUX21
+      445   LUT4
+       56   PFUMX
+      197   TRELLIS_FF
+

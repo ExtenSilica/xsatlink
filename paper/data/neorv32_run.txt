@@ -1,0 +1,10 @@
+Xsatlink on NEORV32
+Illegal-instruction trap (warm): reserved Xsatlink encoding 1008 cycles, decode-time illegal 548 cycles, difference 460 cycles
+Cycles: qscore measured block 54, nop block 48
+Search: 256 positions, ASM hidden at 173, phase 1
+BENCH naive 474681 cycles 1854.2 per position  best pos=173 phase=1 score=72
+BENCH table 148245 cycles 579.0 per position  best pos=173 phase=1 score=72
+BENCH zbb 69870 cycles 272.9 per position  best pos=173 phase=1 score=72
+BENCH hard 32632 cycles 127.4 per position  best pos=173 phase=1 score=32
+BENCH xsat 33003 cycles 128.9 per position  best pos=173 phase=1 score=72
+XSATLINK NEORV32 TEST: PASS (852 checks, 0 errors)

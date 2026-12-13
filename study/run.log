@@ -1,0 +1,50 @@
+tau=0.25  Pd@2dB=0.9022
+tau=0.50  Pd@2dB=0.9102
+tau=0.75  Pd@2dB=0.8733
+tau=1.00  Pd@2dB=0.8068
+tau=1.25  Pd@2dB=0.7178
+chosen tau = 0.5
+ -2 dB hard   th=   22.00 gamma=0.33 Pd=0.2000 acq=0.2023
+ -2 dB soft2  th=   60.00 gamma=0.59 Pd=0.2876 acq=0.2853
+ -2 dB float  th=   36.69 gamma=1.00 Pd=0.2527 acq=0.2572
+ -2 dB massey th=  -13.50 gamma=1.00 Pd=0.4031 acq=0.3865
+ -1 dB hard   th=   22.00 gamma=0.38 Pd=0.3268 acq=0.3312
+ -1 dB soft2  th=   60.00 gamma=0.93 Pd=0.4503 acq=0.4515
+ -1 dB float  th=   34.19 gamma=1.00 Pd=0.3647 acq=0.3690
+ -1 dB massey th=  -13.76 gamma=1.00 Pd=0.6230 acq=0.6255
+  0 dB hard   th=   22.00 gamma=0.31 Pd=0.4670 acq=0.4708
+  0 dB soft2  th=   60.00 gamma=0.88 Pd=0.6158 acq=0.6145
+  0 dB float  th=   32.24 gamma=1.00 Pd=0.4844 acq=0.4878
+  0 dB massey th=  -13.98 gamma=1.00 Pd=0.7968 acq=0.7943
+  1 dB hard   th=   22.00 gamma=0.27 Pd=0.6355 acq=0.6345
+  1 dB soft2  th=   60.00 gamma=0.74 Pd=0.7712 acq=0.7615
+  1 dB float  th=   30.29 gamma=1.00 Pd=0.6302 acq=0.6280
+  1 dB massey th=  -14.46 gamma=1.00 Pd=0.9218 acq=0.9167
+  2 dB hard   th=   22.00 gamma=0.31 Pd=0.8008 acq=0.8065
+  2 dB soft2  th=   60.00 gamma=0.73 Pd=0.8919 acq=0.8852
+  2 dB float  th=   28.57 gamma=1.00 Pd=0.7741 acq=0.7742
+  2 dB massey th=  -15.60 gamma=1.00 Pd=0.9832 acq=0.9802
+  3 dB hard   th=   22.00 gamma=0.26 Pd=0.9143 acq=0.9123
+  3 dB soft2  th=   60.00 gamma=0.62 Pd=0.9640 acq=0.9603
+  3 dB float  th=   27.86 gamma=1.00 Pd=0.8505 acq=0.8440
+  3 dB massey th=  -17.49 gamma=1.00 Pd=0.9982 acq=0.9920
+  4 dB hard   th=   22.00 gamma=0.28 Pd=0.9742 acq=0.9708
+  4 dB soft2  th=   60.00 gamma=0.51 Pd=0.9925 acq=0.9848
+  4 dB float  th=   26.76 gamma=1.00 Pd=0.9286 acq=0.9230
+  4 dB massey th=  -20.93 gamma=1.00 Pd=1.0000 acq=0.9940
+  5 dB hard   th=   22.00 gamma=0.33 Pd=0.9952 acq=0.9908
+  5 dB soft2  th=   60.00 gamma=0.14 Pd=0.9988 acq=0.9940
+  5 dB float  th=   25.59 gamma=1.00 Pd=0.9776 acq=0.9720
+  5 dB massey th=  -25.40 gamma=1.00 Pd=1.0000 acq=0.9952
+  6 dB hard   th=   22.00 gamma=0.33 Pd=0.9993 acq=0.9938
+  6 dB soft2  th=   62.00 gamma=0.94 Pd=0.9999 acq=0.9955
+  6 dB float  th=   25.19 gamma=1.00 Pd=0.9920 acq=0.9890
+  6 dB massey th=  -32.37 gamma=1.00 Pd=1.0000 acq=0.9938
+  7 dB hard   th=   22.00 gamma=0.34 Pd=1.0000 acq=0.9938
+  7 dB soft2  th=   62.00 gamma=0.31 Pd=1.0000 acq=0.9945
+  7 dB float  th=   24.44 gamma=1.00 Pd=0.9988 acq=0.9910
+  7 dB massey th=  -41.52 gamma=1.00 Pd=1.0000 acq=0.9932
+  8 dB hard   th=   22.00 gamma=0.26 Pd=1.0000 acq=0.9972
+  8 dB soft2  th=   64.00 gamma=0.71 Pd=1.0000 acq=0.9942
+  8 dB float  th=   23.95 gamma=1.00 Pd=0.9999 acq=0.9922
+  8 dB massey th=  -53.12 gamma=1.00 Pd=1.0000 acq=0.9968

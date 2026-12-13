@@ -1,0 +1,76 @@
+{
+  "extension": "Xsatlink",
+  "version": "0.1.0",
+  "state": [
+    {
+      "name": "marker",
+      "width": 32,
+      "reset": "0x1ACFFC1D",
+      "access": "xsat.setm / xsat.getm"
+    }
+  ],
+  "reserved": [
+    {
+      "opcode": "custom-0",
+      "funct7": "0b0000001",
+      "funct3": [
+        "0b100",
+        "0b101",
+        "0b110",
+        "0b111"
+      ],
+      "behaviour": "illegal instruction (NEORV32: after the CFU timeout)"
+    }
+  ],
+  "instructions": [
+    {
+      "format": "R",
+      "funct3": "0b000",
+      "funct7": "0b0000001",
+      "mnemonic": "xsat.qscore",
+      "opcode": "custom-0",
+      "operands": [
+        "rd",
+        "rs1",
+        "rs2"
+      ],
+      "summary": "QPSK frame-sync scores: {rs2,rs1} = 16 symbols of 2-bit soft I/Q decisions; rd = four int8 scores {S3,S2,S1,S0} of the 0/90/180/270-degree phase hypotheses against the marker register (S2 = -S0, S3 = -S1)."
+    },
+    {
+      "format": "R",
+      "funct3": "0b001",
+      "funct7": "0b0000001",
+      "mnemonic": "xsat.bscore",
+      "opcode": "custom-0",
+      "operands": [
+        "rd",
+        "rs1",
+        "rs2"
+      ],
+      "summary": "BPSK weighted correlation: {rs2,rs1} = 32 soft bits (hard decision + reliability, levels +-1/+-3); rd = sum of marker sign x level, -96..96, sign-extended."
+    },
+    {
+      "format": "R",
+      "funct3": "0b010",
+      "funct7": "0b0000001",
+      "mnemonic": "xsat.setm",
+      "opcode": "custom-0",
+      "operands": [
+        "rd",
+        "rs1"
+      ],
+      "summary": "Marker register <- rs1; rd <- previous marker. Reset value 0x1ACFFC1D (CCSDS ASM). rs2 ignored."
+    },
+    {
+      "format": "R",
+      "funct3": "0b011",
+      "funct7": "0b0000001",
+      "mnemonic": "xsat.getm",
+      "opcode": "custom-0",
+      "operands": [
+        "rd"
+      ],
+      "summary": "rd <- marker register. rs1, rs2 ignored."
+    }
+  ]
+}
