@@ -7,6 +7,8 @@ no vector unit.
 
 **ISA:** RV32I or later · **Standard status:** custom · **Opcode:** CUSTOM-0, `funct7 = 0000001` · **License:** Apache-2.0
 
+**DOI:** [10.5281/zenodo.25167807](https://doi.org/10.5281/zenodo.25167807) · **Paper:** [10.5281/zenodo.25169491](https://doi.org/10.5281/zenodo.25169491)
+
 | Mnemonic | funct3 | Operation |
 | --- | --- | --- |
 | `xsat.qscore rd, rs1, rs2` | 000 | 16 QPSK symbols of soft I/Q decisions → 4 × int8 scores (0°, 90°, 180°, 270°) against the marker |
