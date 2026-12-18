@@ -7,7 +7,7 @@ no vector unit.
 
 **ISA:** RV32I or later · **Standard status:** custom · **Opcode:** CUSTOM-0, `funct7 = 0000001` · **License:** Apache-2.0
 
-**DOI:** [10.5281/zenodo.25167807](https://doi.org/10.5281/zenodo.25167807) · **Paper:** [10.5281/zenodo.25169491](https://doi.org/10.5281/zenodo.25169491)
+**DOI:** [10.5281/zenodo.25167807](https://doi.org/10.5281/zenodo.25167807) · **Paper:** [10.5281/zenodo.25400621](https://doi.org/10.5281/zenodo.25400621)
 
 | Mnemonic | funct3 | Operation |
 | --- | --- | --- |
@@ -24,13 +24,13 @@ Full definition: [`docs/spec.md`](docs/spec.md). Resumo em português: [`docs/LE
   about **0.8 dB less Es/N0** than hard decisions for a 0.8–0.9 detection probability. That
   makes the input format worth having. Massey's optimum is still about 1.2 dB better.
   ([`docs/quality.md`](docs/quality.md))
-- **Speed.** Searching 256 positions on the NEORV32, `xsat.qscore` takes **129 cycles per
-  position**: the same as the hard-decision `xor` + `cpop` loop (127) and **2.1× faster than
-  the best soft software** (bit-sliced with Zbb `cpop`, 273). It is 4.5× faster than 4 KB of
-  tables and 14× faster than plain C. ([`docs/benchmarks.md`](docs/benchmarks.md))
-- **Cost.** Inside a full NEORV32 SoC on a Lattice ECP5: **+346 LUT4, +231 flip-flops**, no
-  block RAM, no DSP. It is never on the critical path (78–81 MHz against 81–83 MHz without a
-  CFU). ([`docs/synthesis.md`](docs/synthesis.md))
+- **Speed.** **6.8× faster** in time (ExtenSilica server, NEORV32 v1.13.8.2, ECP5 LFE5U-45F, five place-and-route seeds), each
+  side on its own best core. Searching 256 positions takes 407,231 cycles with the best soft
+  software (bit-sliced, on a core with Zbb) and 57,835 cycles with the extension, both with an
+  empty call of 34 cycles: 4,984.051 µs against 737.070 µs. With Zbb on both sides the gain is
+  3.0×.
+- **Cost.** Inside the same SoC, with Zbb held fixed: **+279 LUT4, +231 flip-flops**, no block
+  RAM, no multiplier. Median Fmax is 78.42 MHz against 81.70 MHz for the software core.
 
 In short: soft-decision quality at hard-decision cost, during acquisition, when the link is
 at its worst.
