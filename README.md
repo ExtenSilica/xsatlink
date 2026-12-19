@@ -24,16 +24,19 @@ Full definition: [`docs/spec.md`](docs/spec.md). Resumo em português: [`docs/LE
   about **0.8 dB less Es/N0** than hard decisions for a 0.8–0.9 detection probability. That
   makes the input format worth having. Massey's optimum is still about 1.2 dB better.
   ([`docs/quality.md`](docs/quality.md))
-- **Speed.** **6.8× faster** in time (ExtenSilica server, NEORV32 v1.13.8.2, ECP5 LFE5U-45F, five place-and-route seeds), each
-  side on its own best core. Searching 256 positions takes 407,231 cycles with the best soft
-  software (bit-sliced, on a core with Zbb) and 57,835 cycles with the extension, both with an
-  empty call of 34 cycles: 4,984.051 µs against 737.070 µs. With Zbb on both sides the gain is
-  3.0×.
-- **Cost.** Inside the same SoC, with Zbb held fixed: **+279 LUT4, +231 flip-flops**, no block
-  RAM, no multiplier. Median Fmax is 78.42 MHz against 81.70 MHz for the software core.
+- **Speed.** Searching 256 positions takes 9,216 cycles and 117.087 µs with the extension (ExtenSilica server, NEORV32 v1.13.8.2, ECP5 LFE5U-45F, five place-and-route seeds).
+  - **1.7× faster** in time than the fastest software we know, which has **8 KB of tables** made
+    for the CCSDS marker: 16,377 cycles, 200.799 µs.
+  - **3.8× faster** than the fastest software without tables, for any marker: 36,624 cycles,
+    449.564 µs.
 
-In short: soft-decision quality at hard-decision cost, during acquisition, when the link is
-at its worst.
+  Cycles include an empty call of 34. Both sides are in [`examples/server/`](examples/server/).
+  Earlier versions of this page showed 6.8× (3.0× with Zbb on both sides). That comparison used software that was not the fastest one we know; the erratum is on the [extension page](https://extensilica.com/package/xsatlink).
+- **Cost.** Inside the same SoC: **+264 LUT4, +231 flip-flops**, no block RAM, no multiplier.
+  Median Fmax is 78.42 MHz against 81.39 MHz without the unit.
+
+In short: soft-decision quality during acquisition, when the link is at its worst, without
+tables and in less time than software.
 
 ## What is in the package
 
