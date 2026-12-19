@@ -7,7 +7,7 @@ no vector unit.
 
 **ISA:** RV32I or later · **Standard status:** custom · **Opcode:** CUSTOM-0, `funct7 = 0000001` · **License:** Apache-2.0
 
-**DOI:** [10.5281/zenodo.25167807](https://doi.org/10.5281/zenodo.25167807) · **Paper:** [10.5281/zenodo.25400621](https://doi.org/10.5281/zenodo.25400621)
+**DOI:** [10.5281/zenodo.25167807](https://doi.org/10.5281/zenodo.25167807) · **Paper:** [10.5281/zenodo.25419228](https://doi.org/10.5281/zenodo.25419228)
 
 | Mnemonic | funct3 | Operation |
 | --- | --- | --- |
