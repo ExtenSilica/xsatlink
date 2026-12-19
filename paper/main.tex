@@ -8,7 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,fit}
 \usepackage{listings}
-\usepackage{xurl}
+\usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cite}
 
@@ -39,12 +39,7 @@ extension whose main instruction scores all four phase hypotheses of a 16-symbol
 rule is not new: weighted correlation goes back to Massey. The contribution is the
 architectural interface and its evaluation. In a Monte Carlo study at an equal false-alarm
 rate of $10^{-4}$ per position, the 2-bit soft input needs about 0.8~dB less $E_s/N_0$ than
-hard decisions for a detection probability of 0.8--0.9. On the full NEORV32 processor,
-searching 256 positions costs 129 cycles per position with Xsatlink. That is the same as a
-hard-decision \insn{xor}+\insn{cpop} loop (127) and 2.1$\times$ faster than the fastest soft
-software we wrote, which needs Zbb. In a complete NEORV32 SoC on a Lattice ECP5, the unit adds
-346 LUT4 and 231 flip-flops and was never on the critical path in three place-and-route seeds.
-All RTL, models, tests, firmware and scripts are released as an open package.
+hard decisions for a detection probability of 0.8--0.9. On the lean NEORV32 v1.13.8.2 the platform records two readings of a 256-position search. With each side on its own core, the Zbb kernel takes 407{,}231 cycles and 4{,}984.051\,$\mu$s and \insn{xsat.qscore} takes 57{,}835 cycles and 737.07\,$\mu$s. With Zbb on both sides and the fast shifter off, the same search takes 407{,}231 cycles and 4{,}984.051\,$\mu$s against 130{,}523 cycles and 1{,}662.704\,$\mu$s, 3.1$\times$ fewer cycles and 3.0$\times$ less time. The hard-decision loop was not measured. On an ECP5-45k, holding Zbb and the shifter fixed, the unit adds 279 LUT4 and 231 flip-flops. Five seeds put the median Fmax of that core at 78.48\,MHz (75.32--81.93), against 81.7\,MHz (79.30--83.05) without the unit. All RTL, models, tests, firmware and scripts are released as an open package.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -68,9 +63,7 @@ Massey derived the optimum rule in 1972~\cite{massey}. Dedicated hardware synchr
 search at very high rates~\cite{cavazos,nikolaidis}. Between those two facts sits a growing
 class of small receivers: CubeSat payloads, low-cost ground stations and software-defined
 radios built around microcontroller-class RISC-V cores or soft cores in FPGAs. There the search
-runs in software. On such a core, the cheapest method is a hard-decision Hamming distance with
-\insn{xor} and \insn{cpop} (Zbb~\cite{riscv_bitmanip}). A soft-decision score costs several
-times more, so designers give up the soft input.
+runs in software. Zbb supplies \insn{xor} and \insn{cpop}~\cite{riscv_bitmanip}. This paper times the soft score, not a hard-decision loop.
 
 This paper proposes an architectural fix and measures it. Its contributions are:
 \begin{itemize}
@@ -81,16 +74,16 @@ decisions against a marker register (Section~\ref{sec:ext}).
 hard decisions, unquantized correlation and Massey's optimum (Section~\ref{sec:quality}).
 \item A portable VHDL implementation with a NEORV32~\cite{neorv32} integration and a four-level
 verification flow (Sections~\ref{sec:impl} and~\ref{sec:verif}).
-\item A measured comparison on the full processor against four software implementations,
-together with area and timing on an FPGA (Section~\ref{sec:eval}).
+\item Two measured readings on the lean NEORV32 against the Zbb soft kernel, with area and
+Fmax from five place-and-route seeds (Section~\ref{sec:eval}).
 \end{itemize}
 
 We are explicit about novelty. Weighted correlation for frame synchronization, resolving the
 QPSK ambiguity by correlating against rotated markers, and hardware frame synchronizers are all
 established (Section~\ref{sec:related}). In the literature we reviewed, we did not find frame
 synchronization exposed as a scalar instruction of a general-purpose ISA. That interface, and
-the evidence that it gives soft-decision quality at hard-decision cost on a small core, are
-what this paper adds. Everything uses open-source tools, and all artifacts are released
+the two platform readings against the Zbb kernel, are what this paper adds. A match to the
+cost of a hard-decision loop was not measured. Everything uses open-source tools, and all artifacts are released
 (Section~\ref{sec:artifacts}).
 
 % ------------------------------------------------------------------------------------------------
@@ -315,7 +308,7 @@ itself it reached only 60.5--65.4~MHz, and the SoC 61--65~MHz. We therefore spli
 with a pipeline register after its second level. The
 core latches the operands in cycle~1, registers the partial sums in cycle~2, and registers the
 result in cycle~3. Every instruction, \insn{setm} and \insn{getm} included, has a latency of
-three cycles.
+three cycles. The clocks in this paragraph, 63--64, 60.5--65.4 and 61--65\,MHz, are that earlier SoC, not the lean one measured in Section~\ref{sec:eval}.
 
 \begin{figure}[t]
 \centering
@@ -395,152 +388,110 @@ System & NEORV32 v1.13.8.2 running firmware: vectors through the real instructio
 \label{sec:eval}
 
 \subsection{Setup}
-We simulate the complete NEORV32 v1.13.8.2 processor in GHDL, using the default testbench
-configuration of the NEORV32 project: a dual-core RV32IMC (the second core idle) with, among
-others, Zba, Zbb, Zbkb and Zbs, a fast multiplier and barrel shifter, and instruction and data
-caches. The Xsatlink CFU is installed. Firmware is
-compiled with GCC 13.2 at \texttt{-O2} with Zbb enabled for the whole file, which can only help
-the software baselines. Cycles are read from \texttt{mcycle} on a second, warm-cache pass. For
-area and timing we synthesize the same NEORV32 SoC for a Lattice ECP5 (LFE5U-45F, speed grade~6)
-with GHDL, Yosys~\cite{yosys} and nextpnr~\cite{nextpnr}, at a 100~MHz target, with three
-placement seeds.
+The search covers 256 positions. Every measured function and the measurement window start on a 4-byte boundary, because on this core the position of the code changes the count. The reference is the bit-sliced Zbb kernel that computes the same soft score as \insn{xsat.qscore}. The hard-decision loop, plain C and the 4\,KB table kernel were not remeasured. The toolchain is the pinned set in Section~\ref{sec:artifacts}. The fast shifter is NEORV32's single-cycle barrel shifter. With Zbb and no CFU it was placed on this same lean SoC. The three seeds are 16.36, 16.22 and 16.08\,MHz, and the median is 16.22\,MHz (Table~\ref{tab:area}); the spread is 0.28\,MHz, so the flow did not add a fourth or a fifth seed. On that core the Zbb reference takes 166{,}512 cycles, and 166{,}478 after the empty call of 34. At 16.22\,MHz those 166{,}478 cycles are 10{,}263.748\,$\mu$s, against 4{,}984.051\,$\mu$s for the same kernel with the shifter off. The platform therefore leaves the fast shifter off on every core that has Zbb. Shifts then take several cycles, and the clock stays near 82\,MHz. A core without Zbb keeps the fast shifter on.
 
-\subsection{Performance}
-The firmware hides the ASM at symbol 173 of a QPSK soft stream behind a $90^\circ$ rotation,
-with two weak decisions. Each kernel scans 256 positions, scores the four hypotheses at each
-one, and keeps the best. The five kernels are:
-plain C (the reference model);
-8 tables of 256 entries per score (4~KB);
-a bit-sliced Zbb kernel that uses the identity
-$\sum (1{-}2e)(1{+}2r) = 16 - 2\,\mathrm{cpop}(e) + 2\,\mathrm{cpop}(r) - 4\,\mathrm{cpop}(e \land r)$
-on 16-symbol words, ten \insn{cpop} per position;
-a hard-decision \insn{xor}+\insn{cpop} kernel;
-and \insn{xsat.qscore}.
-Any conversion of the stream into a kernel's preferred layout happens before timing, which is
-the best case for software. All kernels found position 173 and phase $90^\circ$, and the three
-soft kernels returned the same score.
-
-Fig.~\ref{fig:cycles} and Table~\ref{tab:perf} show the cost. \insn{xsat.qscore} takes 129
-cycles per position against 127 for the hard-decision loop, so it delivers soft-decision
-quality at hard-decision cost. It is 2.1$\times$ faster than the bit-sliced Zbb kernel,
-4.5$\times$ faster than the table kernel and 14.4$\times$ faster than plain C. Most of the 129
-cycles are loop work, not the instruction: inside a timed block, \insn{xsat.qscore} costs 6
-cycles more than a \texttt{nop}. Extracting the 64-bit window from the stream and tracking the
-running best dominate, and the hard kernel pays a similar overhead.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_cycles.pdf}
-\caption{Cycles per search position on the NEORV32 (256 positions, warm caches). Hatched: hard
-decisions, about 0.8~dB worse detection. All others compute the same 2-bit soft score.}
-\label{fig:cycles}
-\end{figure}
+\subsection{Each side on its own core}
+The reference binary is compiled with Zbb and runs on a core with Zbb, without the CFU, fast shifter off. The extension binary is compiled without Zbb and runs on a core without Zbb, fast shifter on. Table~\ref{tab:split} is that pair. The empty call costs 34 cycles on both cores. After it the ratio is $407{,}197/57{,}801 = 7.04$ in cycles and $4{,}984.051/737.07 = 6.76$ in time. Part of the 7$\times$ is the slow shifter on the reference, which the next reading removes. The net cycles divided by 256 positions are 1{,}591 and 226. That average is the whole search, not the instruction alone.
 
 \begin{table}[t]
-\caption{Search cost on the NEORV32 (256 positions)}
-\label{tab:perf}
+\caption{256 positions, each side on its own core}
+\label{tab:split}
 \centering
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrl@{}}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Kernel & Cycles & Per pos. & Ratio & Input \\
+Side & Cycles & Time ($\mu$s) \\
 \midrule
-Plain C & 474\,681 & 1854 & 14.4 & soft \\
-Tables (4 KB) & 148\,245 & 579 & 4.5 & soft \\
-Bit-sliced + Zbb & 69\,870 & 273 & 2.1 & soft \\
-\insn{xor}+\insn{cpop} & 32\,632 & 127 & 0.99 & hard \\
-\insn{xsat.qscore} & 33\,003 & 129 & 1 & soft \\
+Zbb kernel, shifter off & 407{,}231 & 4{,}984.051 \\
+\textbf{\insn{xsat.qscore}}, fast shifter & \textbf{57{,}835} & \textbf{737.07} \\
 \bottomrule
-\multicolumn{5}{@{}l}{Ratio: cycles relative to \insn{xsat.qscore}.}
+\end{tabular}
+\end{table}
+
+\subsection{Zbb on both sides}
+Table~\ref{tab:both} keeps Zbb on both sides and the fast shifter off. One binary runs on the core that has Zbb and the CFU. The reference time uses the median Fmax of the Zbb core without the CFU. The empty call costs 34 cycles on both functions. The ratio is $407{,}197/130{,}489 = 3.12$ in cycles and $4{,}984.051/1{,}662.704 = 3.00$ in time. This is the reading in which the instruction set of the software is present on both sides. The remaining difference is the CFU.
+
+\begin{table}[t]
+\caption{256 positions, Zbb on both sides, fast shifter off}
+\label{tab:both}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Side & Cycles & Time ($\mu$s) \\
+\midrule
+Zbb kernel & 407{,}231 & 4{,}984.051 \\
+\textbf{\insn{xsat.qscore}} & \textbf{130{,}523} & \textbf{1{,}662.704} \\
+\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Area and timing}
-Table~\ref{tab:area} lists the SoC in four variants. In a complete NEORV32 SoC, Xsatlink adds 346
-LUT4, 16 carry cells and 231 flip-flops, with no block RAM and no DSP. In none of the three seeds
-does the critical path pass through the unit. It stays in the multiplier or the instruction
-fetch path, as in the base SoC. Fmax is 1--3\% below the base SoC with the same seed. Synthesized
-out of context, the core alone needs 445 LUT4, 56 PFUMX and 197 flip-flops and reaches
-87.7--90.8~MHz, which is above the SoC around it. NEORV32's own example CFU, used as a control,
-costs more in both area and Fmax.
-
-The Zbb variant needs explanation. The fastest soft software depends on Zbb's single-cycle
-\insn{cpop}. With NEORV32's fast bit-manipulation option, its population count became the
-critical path in all three seeds of our flow and limited the SoC to about 16~MHz. This is a
-property of this NEORV32 version under this toolchain, not of Zbb as such. Still, it means the
-Zbb baseline cycle counts above were measured with a configuration that was costly in our
-synthesis.
+Table~\ref{tab:area} records the fast-shifter core and the three cores of the two readings. The first reading does not synthesize the same configuration twice. Subtracting the extension core from the Zbb core with the shifter off mixes the CFU with the loss of Zbb and the gain of the fast shifter: 92 LUT4 and 73 flip-flops, which is not the cost of the unit. Holding Zbb and the slow shifter fixed, the CFU adds 279 LUT4 and 231 flip-flops, and no block RAM or DSP. The median Fmax of that core is 78.48\,MHz against 81.7\,MHz, and the seed ranges overlap.
 
 \begin{table}[t]
-\caption{NEORV32 SoC on ECP5 LFE5U-45F (seeds 1/2/3)}
+\caption{Lean NEORV32 SoC on an ECP5-45k. A range is five seeds.}
 \label{tab:area}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrl@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Variant & LUT4 & CCU2C & FF & Fmax (MHz) \\
+Core & LUT4 & FF & EBR & DSP & Median & Fmax (MHz) \\
 \midrule
-Base (no CFU) & 3782 & 414 & 1853 & 82.7 / 82.0 / 81.1 \\
-+ Zbb (fast) & 4176 & 490 & 1956 & 16.4 / 16.1 / 16.1 \\
-+ example CFU & 4215 & 510 & 2145 & 70.0 / 79.4 / 78.2 \\
-+ Xsatlink & 4128 & 430 & 2084 & 81.4 / 81.4 / 78.5 \\
+Zbb, no CFU, fast shifter & 3{,}545 & 1{,}607 & 12 & 4 & 16.22 & 16.36, 16.22, 16.08 \\
+\multicolumn{7}{@{}l@{}}{\emph{three seeds; spread 0.28\,MHz}} \\
+Zbb, no CFU, shifter off & 3{,}405 & 1{,}662 & 12 & 4 & 81.7 & 79.30--83.05 \\
+No Zbb, CFU, fast shifter & 3{,}497 & 1{,}735 & 12 & 4 & 78.42 & 77.38--83.84 \\
+Zbb and CFU, shifter off & 3{,}684 & 1{,}893 & 12 & 4 & 78.48 & 75.32--81.93 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{What it means for a receiver}
-The CPU share of a continuous search is the symbol rate times the cycles per position, divided
-by the clock frequency. At 64~ksymbol/s (128~kbit/s QPSK) on a NEORV32 at 80~MHz, plain C would
-need 148\% of the CPU, the tables 46\%, the Zbb kernel 22\% (at a clock our Zbb synthesis did not
-reach), and \insn{xsat.qscore} 10\%, the same as the hard-decision loop. Once the receiver is
-locked, it only checks the expected position once per frame, and sync costs little with any
-method. The instruction matters during acquisition and reacquisition. Those are the moments
-when the link is weakest, and so the moments when the 0.8~dB of the soft input matter.
+At 64\,ksymbol/s a position lasts 15.625\,$\mu$s. Dividing the platform time by 256 positions, the Zbb kernel on the slow shifter needs about 125\,\% of the 81.7\,MHz core, so it does not keep up. \insn{xsat.qscore} on its own core needs 18.4\,\% of the 78.42\,MHz core. With Zbb on both sides it needs 41.6\,\% of the 78.48\,MHz core. The 0.8\,dB quality advantage of the soft score is unchanged, and it is independent of these cycle counts. The claim that the instruction matches a hard-decision loop does not survive: that loop was not part of either reading.
 
-% ------------------------------------------------------------------------------------------------
 \section{Limitations}
 \label{sec:limits}
 All results come from simulation and synthesis. We have not measured an FPGA board or power.
 The quality study assumes ideal AGC (the soft threshold is set relative to the true
 amplitude), ideal symbol timing, no frequency offset and AWGN only. It covers the fourfold phase
 ambiguity but not spectral inversion, which doubles the hypotheses and can be handled by scoring
-an I/Q-swapped window. The cycle counts belong to one processor configuration with caches. The
-ratio between kernels depends on loop overhead that they share only in part, and a tighter loop
-would lower all of them. Markers longer than 32~bits need two windows. The score is not Massey's
+an I/Q-swapped window. The cycle counts belong to the lean SoC without caches. The first reading gives each side its
+own core, and the second keeps Zbb on both with the fast shifter off. Plain C, the table kernel
+and the hard-decision loop were not remeasured. A tighter loop would lower both sides of a
+reading, and the ratio would move. Markers longer than 32~bits need two windows. The score is not Massey's
 optimum, which remains 1.2--1.3~dB better. Finally, our literature search was not exhaustive.
 We claim only that we did not find an equivalent instruction-set interface.
 
 % ------------------------------------------------------------------------------------------------
-\section{Artifact Availability}
+\section{How to reproduce}
 \label{sec:artifacts}
-The Xsatlink package (version 0.1.0) contains the specification, the portable VHDL core, the
-NEORV32 adapter and drop-ins, the unit testbench and vectors, the golden model, the C header
-and model, the demo and the NEORV32 firmware with all baselines, the quality study, and the
-synthesis script with the SoC wrapper. It is distributed through the ExtenSilica registry of
-RISC-V extension packages~\cite{extensilica} under the Apache-2.0 license. The raw outputs and
-the scripts that produce every table and figure in this paper are included in the package and
-in the source files of this preprint.
+The measurements in Section~\ref{sec:eval} are the record the ExtenSilica server keeps for this package, version 0.1.0, under the Apache-2.0 license.
 
-\begin{flushleft}
-\footnotesize
-Registry entry (xsatlink 0.1.0): \textbf{[URL to be inserted]}\\
-Archived artifacts (Zenodo): \textbf{[DOI to be inserted]}
-\end{flushleft}
+\begin{itemize}
+\item Repository: \url{https://github.com/ExtenSilica/xsatlink} (commit \texttt{a3c9537acdb80ba9636f117a98ef1168f91c6914}).
+\item Package page: \url{https://extensilica.com/package/xsatlink}.
+\item Zenodo, version 0.1.0: \href{https://doi.org/10.5281/zenodo.25167807}{10.5281/zenodo.25167807}.
+\end{itemize}
 
-% ------------------------------------------------------------------------------------------------
+A public run from a machine with \texttt{xsil}~0.3.1 and an account on the site is:
+\begin{lstlisting}
+xsil login
+xsil try --extension xsatlink prog.c
+\end{lstlisting}
+The client prints \texttt{https://extensilica.com/try/<id>}. That address is the page of the result.
+
+The server uses one pinned toolchain. The core is NEORV32 commit \texttt{aed9ee48} (hardware version 1.13.8.2). The compiler is xPack riscv-none-elf-gcc 15.2.0-1. The simulators are Verilator 5.055, from oss-cad-suite 2026-12-10, and GHDL 6.1.0. Synthesis is GHDL 6.1.0 to Verilog, Yosys 0.71+230 and nextpnr-ecp5 0.11.1-152, on an ECP5-45k in a CABGA381 package, speed grade 6, with a 100\,MHz target and five placement seeds. The SoC is the lean one: RV32IMC, caches off, 16\,KB instruction memory, 8\,KB data memory, CLINT and UART0 on, and the other peripherals off. The reported time is the measured cycles minus one empty call, divided by the median Fmax of the side named with the reading.
+
+\section*{Erratum}
+This version replaces the cycle counts of the first version. On this core the position of the code changes the count: a function that starts on a halfword takes other fetches than one that starts on a word. The first version left that position to the linker. Now every function and the measurement window start on a 4-byte boundary, and one empty call costs 34 cycles. With each side on its own core, the reference goes from 407{,}238 to 407{,}231 cycles and the extension from 58{,}225 to 57{,}835, and the gain in time from 6.7$\times$ to 6.8$\times$. With Zbb on both sides, the reference goes from 407{,}002 to 407{,}231 cycles and the extension from 130{,}145 to 130{,}523, and the gain in time stays at 3.0$\times$. The source, the RTL, the area and the Fmax are the same.
+
 \section{Conclusion}
-Xsatlink moves the core of sync-marker acquisition into one scalar RISC-V instruction: four
-QPSK phase hypotheses scored from 2-bit soft decisions. On the NEORV32 it gives soft-decision
-detection, about 0.8~dB better than hard decisions at the same false-alarm rate, at the cycle
-cost of the hard-decision loop. It is 2.1$\times$ faster than the fastest soft software we
-wrote, for 346 LUT4 and without becoming the critical path. Future work includes measurements
-on an FPGA board within a complete receiver chain, a Massey-style corrected score, longer
-markers, spectral inversion, and the remaining instructions of the original scope: CCSDS
-randomizer and CRC support.
+Xsatlink moves the core of sync-marker acquisition into one scalar RISC-V instruction: four QPSK phase hypotheses scored from 2-bit soft decisions. The 2-bit soft score remains about 0.8~dB better than hard decisions at the same false-alarm rate. On the lean NEORV32, against the Zbb kernel, the instruction is 7.0$\times$ fewer cycles when each side runs on its own core, and 3.1$\times$ fewer when Zbb is on both sides and the fast shifter is off. The second reading is the one that does not credit the shifter to the instruction. Holding Zbb and the shifter fixed, the unit adds 279 LUT4 and 231 flip-flops, and the median Fmax is 78.48\,MHz (75.32--81.93). Future work includes a board measurement in a receiver chain, a Massey-style corrected score, longer markers, spectral inversion, and the remaining instructions of the original scope: the CCSDS randomizer and CRC support.
 
 % ------------------------------------------------------------------------------------------------
+
 \section*{Funding and Competing Interests}
 \emph{Funding.} This research was conducted independently by the author.
 
@@ -549,9 +500,7 @@ registry through which the Xsatlink package is distributed. The author declares 
 competing interests related to this work.
 
 \section*{Acknowledgment}
-Generative AI (Claude, Anthropic) was used to assist with RTL and software implementation,
-simulation scripting and manuscript drafting. The author directed the work, verified the results
-and takes full responsibility for the content.
+An AI assistant (Claude, Anthropic) implemented the RTL and software, ran the simulations and syntheses, and drafted this manuscript under the author's direction. The author verified the results and is responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
