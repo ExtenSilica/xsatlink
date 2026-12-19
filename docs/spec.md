@@ -1,3 +1,7 @@
+> Medições históricas do SoC anterior; os números atuais estão no README e na página da extensão.
+>
+> Historical measurements of the previous SoC; the current numbers are in the README and on the extension page.
+
 # Xsatlink specification, version 0.1.0
 
 Xsatlink adds four RV32 instructions for frame synchronization of satellite telemetry on

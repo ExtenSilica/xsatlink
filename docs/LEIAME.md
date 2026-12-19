@@ -1,3 +1,5 @@
+> Medições históricas do SoC anterior; os números atuais estão no README e na página da extensão.
+
 # Xsatlink: resumo em português
 
 Extensão RISC-V customizada com quatro instruções para sincronização de quadros de telemetria
